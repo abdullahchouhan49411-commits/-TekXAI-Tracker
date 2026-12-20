@@ -1,42 +1,90 @@
-# TekXAI Tracker - Employee Tracking & Reporting App (Java, Android)
+# TekXAI Tracker – Android Application
 
-## Open in Android Studio
-1. Unzip the project.
-2. Android Studio -> File -> Open -> select the `TekTracker` folder (the one with settings.gradle).
-3. Wait for Gradle Sync (internet needed the first time). Use JDK 17 (Android Studio's bundled JDK is fine).
-   If it asks to update the Android Gradle Plugin, click "Update" / accept.
-4. Press Run on an emulator or a real phone.
+## Project Overview
+TekXAI Tracker is an Android-based employee management and tracking application designed to simplify workplace management, attendance monitoring, leave management, timesheets, and employee records.
 
-## Demo logins
-| Role     | Email             | Password |
-|----------|-------------------|----------|
-| Employee | saad@tekxai.com   | 123456   |
-| Employee | ayesha@tekxai.com | 123456   |
-| Admin    | admin@tekxai.com  | admin123 |
-
-(Login screen has quick-fill buttons for Employee / Admin.)
+The application provides separate functionalities for administrators and employees.
 
 ## Features
-- Login with session handling + role based home (Employee / Admin)
-- Dashboard: live time tracker (HH:MM:SS), Check In / Take Break / Check Out, 8h progress, stats, recent timesheet
-- Timesheet: shift info, working days, late count/minutes, weekly & monthly view with prev/next,
-  total / break / idle / productive hours
-- Daily Report: submit agenda, then submit report with sales activities (chips), report history
-- HR Documents: employment documents with viewer dialog
-- Admin: Team Overview (who is working / on break / completed / absent today)
-- Leave Requests: employee applies (type, dates, reason); admin approves / rejects (pending count on dashboard)
-- Monthly PDF report: Timesheet -> "Export Monthly Report (PDF)" (summary + daily table, share/save)
-- Reminders & notifications: check-in reminder before shift, check-out + daily-report reminder at shift end
-  (toggle + "Send test notification" in Profile; Android 13+ asks notification permission)
-- Profile, Dark mode toggle, Logout
-- Local SQLite database with seeded demo data
 
-## Structure (MVC-style)
-- `model/`  User, Attendance, Report, HrDocument
-- `db/`     DatabaseHelper (SQLiteOpenHelper)
-- `ui/`     Fragments + RecyclerView adapters
-- `util/`   TimeUtils, SessionManager, UiUtils, Constants
-- `LoginActivity`, `MainActivity` (BottomNavigationView + Fragments)
+### Admin Features
+- Admin dashboard
+- Employee management
+- View and manage attendance
+- Review and approve or reject leave requests
+- View employee timesheets
+- Generate reports
+- Manage employee documents
 
-## Tech
-Java 17, AndroidX, Material Components 3, RecyclerView, SQLite. minSdk 24, targetSdk 34.
+### Employee Features
+- Employee login
+- View personal dashboard
+- Track attendance
+- Manage timesheets
+- Apply for leave
+- View leave request status
+- Access documents
+- Manage profile information
+
+## Technologies Used
+- Java
+- Android Studio
+- XML
+- SQLite Database
+- Android SDK
+- Material Design Components
+- RecyclerView
+
+## Screenshots
+
+View the application screenshots in the repository:
+
+[View TekXAI Tracker Screenshots](./Screenshots/)
+
+## Project Structure
+
+```text
+TekTracker/
+├── app/
+│   └── src/
+│       └── main/
+│           ├── java/
+│           ├── res/
+│           └── AndroidManifest.xml
+├── gradle/
+├── Screenshots/
+├── build.gradle
+├── settings.gradle
+├── gradle.properties
+└── README.md
+```
+
+## Installation
+
+1. Clone this repository.
+2. Open the project in Android Studio.
+3. Allow Gradle to sync.
+4. Connect an Android device or start an emulator.
+5. Build and run the application.
+
+## Requirements
+- Android Studio
+- Android SDK
+- Compatible Android device or emulator
+
+## User Roles
+
+**Administrator:** Manages employee-related operations, attendance, leave approvals, and reports.
+
+**Employee:** Uses the application to manage attendance, timesheets, leave requests, documents, and profile information.
+
+## Developer
+
+**Project:** TekXAI Tracker  
+**Platform:** Android  
+**Language:** Java  
+**Development Environment:** Android Studio
+
+---
+
+© 2026 TekXAI Tracker. All rights reserved.
