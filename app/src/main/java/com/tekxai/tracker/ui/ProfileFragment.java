@@ -7,6 +7,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseAuth;
+import com.tekxai.tracker.cloud.RealtimeActivityLogger;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,6 +38,9 @@ public class ProfileFragment extends Fragment {
 
         if (user != null) {
             ((TextView) v.findViewById(R.id.tvAvatar)).setText(user.initials());
+            ImageView onlinePhoto = v.findViewById(R.id.ivOnlineTeamPhoto);
+            Glide.with(this).load("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=640")
+                    .placeholder(R.drawable.ic_launcher).error(R.drawable.ic_launcher).centerCrop().into(onlinePhoto);
             ((TextView) v.findViewById(R.id.tvName)).setText(user.name);
             ((TextView) v.findViewById(R.id.tvRole)).setText(user.role);
             ((TextView) v.findViewById(R.id.tvEmail)).setText(user.email);
@@ -73,6 +80,11 @@ public class ProfileFragment extends Fragment {
         });
 
         v.findViewById(R.id.btnLogout).setOnClickListener(x -> {
+            if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                RealtimeActivityLogger.log(uid, "LOGOUT", "Employee signed out");
+                FirebaseAuth.getInstance().signOut();
+            }
             session.logout();
             Intent i = new Intent(requireContext(), LoginActivity.class);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
