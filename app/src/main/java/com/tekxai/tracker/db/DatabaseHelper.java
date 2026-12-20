@@ -493,5 +493,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return list;
     }
-}
 
+    /** Register a local employee record so existing offline attendance screens can use the account. */
+    public long registerEmployee(String name, String email, String password, String department) {
+        ContentValues values = new ContentValues();
+        values.put("name", name);
+        values.put("email", email);
+        values.put("password", password);
+        values.put("role", "EMPLOYEE");
+        values.put("department", department);
+        values.put("shift_name", "General");
+        values.put("shift_start", "09:00");
+        values.put("shift_end", "17:00");
+        return getWritableDatabase().insertWithOnConflict("users", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    public User findUserByEmail(String email) {
+        try (Cursor c = getReadableDatabase().query("users", null, "email=?",
+                new String[]{email}, null, null, null)) {
+            return c.moveToFirst() ? mapUser(c) : null;
+        }
+    }
+}
