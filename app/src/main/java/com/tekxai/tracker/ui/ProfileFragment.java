@@ -83,7 +83,7 @@ public class ProfileFragment extends Fragment {
         v.findViewById(R.id.btnLogout).setOnClickListener(x -> {
             if (FirebaseReady.isReady(requireContext()) && FirebaseAuth.getInstance().getCurrentUser() != null) {
                 String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-                RealtimeActivityLogger.log(uid, "LOGOUT", "Employee signed out");
+                RealtimeActivityLogger.log(requireContext(), uid, "LOGOUT", "Employee signed out");
                 FirebaseAuth.getInstance().signOut();
             }
             session.logout();
