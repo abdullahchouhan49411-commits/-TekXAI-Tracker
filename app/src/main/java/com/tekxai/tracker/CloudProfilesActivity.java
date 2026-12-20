@@ -102,7 +102,6 @@ public class CloudProfilesActivity extends AppCompatActivity {
             android.widget.TextView row = new android.widget.TextView(CloudProfilesActivity.this);
             int pad = (int)(18 * getResources().getDisplayMetrics().density);
             row.setPadding(pad, pad, pad, pad); row.setTextSize(16);
-            row.setBackgroundResource(com.google.android.material.R.drawable.m3_card_foreground);
             return new ProfileHolder(row);
         }
         @Override public void onBindViewHolder(ProfileHolder holder, int position) {
