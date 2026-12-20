@@ -12,6 +12,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.tekxai.tracker.cloud.CloudProfileRepository;
 import com.tekxai.tracker.cloud.RealtimeActivityLogger;
+import com.tekxai.tracker.cloud.FirebaseReady;
 import com.tekxai.tracker.db.DatabaseHelper;
 import com.tekxai.tracker.model.User;
 
@@ -44,6 +45,10 @@ public class SignupActivity extends AppCompatActivity {
         if (password.length() < 6) { passwordLayout.setError("Password must contain at least 6 characters"); return; }
         if (department.isEmpty()) { departmentLayout.setError("Department is required"); return; }
 
+        if (!FirebaseReady.isReady(this)) {
+            Toast.makeText(this, "Add your Firebase google-services.json inside app/ and sync Gradle first.", Toast.LENGTH_LONG).show();
+            return;
+        }
         findViewById(R.id.btnCreateAccount).setEnabled(false);
         FirebaseAuth.getInstance().createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
