@@ -49,7 +49,7 @@ public class CloudProfilesActivity extends AppCompatActivity {
 
     private void listen(String filter) {
         if (listener != null) listener.remove();
-        listener = CloudProfileRepository.listenProfiles(filter, result -> {
+        listener = CloudProfileRepository.listenProfiles(FirebaseAuth.getInstance().getCurrentUser().getUid(), filter, result -> {
             profiles.clear(); profiles.addAll(result); adapter.notifyDataSetChanged();
             if (profiles.isEmpty()) Toast.makeText(this, "No cloud profiles found.", Toast.LENGTH_SHORT).show();
         });
