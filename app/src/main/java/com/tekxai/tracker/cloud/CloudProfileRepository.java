@@ -60,16 +60,22 @@ public final class CloudProfileRepository {
                 .addOnCompleteListener(task -> callback.onComplete(task.isSuccessful()));
     }
     // Live filtered query: non-empty prefix filters by employee name.
-    public static ListenerRegistration listenProfiles(String namePrefix, ProfilesResult callback) {
+    public static ListenerRegistration listenProfiles(String uid, String namePrefix, ProfilesResult callback) {
         com.google.firebase.firestore.Query query = FirebaseFirestore.getInstance()
-                .collection(COLLECTION).orderBy("name");
+                .collection(COLLECTION).whereEqualTo("uid", uid);
         if (namePrefix != null && !namePrefix.trim().isEmpty()) {
             String prefix = namePrefix.trim();
             query = query.startAt(prefix).endAt(prefix + "\uf8ff");
         }
         return query.addSnapshotListener((snapshot, error) -> {
             java.util.List<Profile> profiles = new java.util.ArrayList<>();
-            if (snapshot != null) for (DocumentSnapshot doc : snapshot.getDocuments()) profiles.add(Profile.from(doc));
+            if (snapshot != null) for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                Profile profile = Profile.from(doc);
+                String prefix = namePrefix == null ? "" : namePrefix.trim().toLowerCase();
+                if (prefix.isEmpty() || (profile.name != null && profile.name.toLowerCase().startsWith(prefix))) {
+                    profiles.add(profile);
+                }
+            }
             callback.onComplete(profiles);
         });
     }
