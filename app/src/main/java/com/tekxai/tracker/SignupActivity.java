@@ -65,7 +65,7 @@ public class SignupActivity extends AppCompatActivity {
                         if (!result) {
                             Toast.makeText(this, "Account created, but profile sync failed. Check Firestore rules.", Toast.LENGTH_LONG).show();
                         }
-                        RealtimeActivityLogger.log(uid, "SIGN_UP", "New employee account registered");
+                        RealtimeActivityLogger.log(this, uid, "SIGN_UP", "New employee account registered");
                         // Keep the local SQLite employee list in sync for existing offline attendance screens.
                         DatabaseHelper localDb = DatabaseHelper.getInstance(this);
                         long localId = localDb.registerEmployee(name, email, password, department);
