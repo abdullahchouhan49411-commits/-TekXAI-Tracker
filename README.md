@@ -46,7 +46,7 @@ TekXAI Tracker is a native Java Android employee-management app for shift attend
 4. Download the Android `google-services.json` for package `com.tekxai.tracker`.
 5. Copy it to `app/google-services.json` (do not rename it).
 6. Sync Gradle and run the app.
-7. Publish secure Firestore and Realtime Database rules before using real employee data.
+7. Publish the included `firestore.rules` and `database.rules.json` in Firebase Console before using real employee data.
 
 The Gradle script applies the Google Services plugin only when `app/google-services.json` exists. Firebase dependencies are included, but cloud features cannot authenticate or sync until the Firebase configuration and database rules are set up.
 
@@ -65,5 +65,6 @@ The existing local demo accounts are seeded by SQLite for offline evaluation. Us
 ## Notes
 
 - The repository does not include `google-services.json`; each Firebase project owner must download the matching configuration from their Firebase console.
-- Cloud Firestore/Realtime Database rules and Firebase Authentication providers must be enabled in the Firebase console.
+- Deploy `firestore.rules` to Firestore Rules and `database.rules.json` to Realtime Database Rules. These rules scope profile and activity-log access to the authenticated owner.
+- Firebase Authentication Email/Password must be enabled in the Firebase console.
 - Test all cloud operations with an emulator/device after Firebase configuration. A successful Gradle build alone does not verify cloud rules or runtime behavior.
