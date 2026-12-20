@@ -100,7 +100,7 @@ public class LoginActivity extends AppCompatActivity {
                             return;
                         }
                         session.login(local.id);
-                        RealtimeActivityLogger.log(uid, "LOGIN", "Employee signed in");
+                        RealtimeActivityLogger.log(this, uid, "LOGIN", "Employee signed in");
                         openMain();
                     });
                 });
