@@ -61,8 +61,10 @@ public class SignupActivity extends AppCompatActivity {
                             Toast.makeText(this, "Account created, but profile sync failed. Check Firestore rules.", Toast.LENGTH_LONG).show();
                         }
                         RealtimeActivityLogger.log(uid, "SIGN_UP", "New employee account registered");
-                        // Keep the local SQLite employee list in sync for the existing tracker screens.
-                        User local = DatabaseHelper.getInstance(this).findUserByEmail(email);
+                        // Keep the local SQLite employee list in sync for existing offline attendance screens.
+                        DatabaseHelper localDb = DatabaseHelper.getInstance(this);
+                        long localId = localDb.registerEmployee(name, email, password, department);
+                        User local = localDb.findUserByEmail(email);
                         if (local != null) new com.tekxai.tracker.util.SessionManager(this).login(local.id);
                         Toast.makeText(this, "Account created successfully", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(this, MainActivity.class));
