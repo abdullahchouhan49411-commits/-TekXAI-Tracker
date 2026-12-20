@@ -12,6 +12,7 @@ import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.tekxai.tracker.cloud.FirebaseReady;
 import com.tekxai.tracker.util.SessionManager;
 
 /** Animated entry point; routes both existing local demo sessions and Firebase sessions. */
@@ -27,7 +28,7 @@ public class SplashActivity extends AppCompatActivity {
         logo.startAnimation(pulse);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            boolean firebaseSession = FirebaseAuth.getInstance().getCurrentUser() != null;
+            boolean firebaseSession = FirebaseReady.isReady(this) && FirebaseAuth.getInstance().getCurrentUser() != null;
             boolean localSession = new SessionManager(this).isLoggedIn();
             Class<?> destination = (firebaseSession || localSession) ? MainActivity.class : LoginActivity.class;
             startActivity(new Intent(this, destination));
