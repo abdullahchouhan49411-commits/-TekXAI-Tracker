@@ -11,6 +11,7 @@ import android.widget.ImageView;
 import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseAuth;
 import com.tekxai.tracker.cloud.RealtimeActivityLogger;
+import com.tekxai.tracker.cloud.FirebaseReady;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -80,7 +81,7 @@ public class ProfileFragment extends Fragment {
         });
 
         v.findViewById(R.id.btnLogout).setOnClickListener(x -> {
-            if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+            if (FirebaseReady.isReady(requireContext()) && FirebaseAuth.getInstance().getCurrentUser() != null) {
                 String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
                 RealtimeActivityLogger.log(uid, "LOGOUT", "Employee signed out");
                 FirebaseAuth.getInstance().signOut();
