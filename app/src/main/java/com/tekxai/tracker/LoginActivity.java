@@ -1,6 +1,7 @@
 package com.tekxai.tracker;
 
 import android.content.Intent;
+import android.widget.TextView;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
@@ -36,6 +37,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
 
         Button btnLogin = findViewById(R.id.btnLogin);
+        findViewById(R.id.btnGoSignup).setOnClickListener(v -> startActivity(new Intent(this, SignupActivity.class)));
         btnLogin.setOnClickListener(v -> attemptLogin());
 
         findViewById(R.id.btnDemoEmployee).setOnClickListener(v -> {
