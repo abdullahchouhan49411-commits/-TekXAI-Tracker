@@ -13,6 +13,10 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.tekxai.tracker.db.DatabaseHelper;
 import com.tekxai.tracker.model.User;
 import com.tekxai.tracker.util.SessionManager;
+import com.google.firebase.auth.FirebaseAuth;
+import com.tekxai.tracker.cloud.FirebaseReady;
+import com.tekxai.tracker.cloud.CloudProfileRepository;
+import com.tekxai.tracker.cloud.RealtimeActivityLogger;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -64,13 +68,42 @@ public class LoginActivity extends AppCompatActivity {
             tilPassword.setError("Password is required");
             return;
         }
-        User user = DatabaseHelper.getInstance(this).login(email, pass);
-        if (user == null) {
-            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+        DatabaseHelper localDb = DatabaseHelper.getInstance(this);
+        User demoUser = localDb.login(email, pass);
+        if (demoUser != null && (email.equals("saad@tekxai.com") || email.equals("ayesha@tekxai.com") || email.equals("admin@tekxai.com"))) {
+            session.login(demoUser.id);
+            openMain();
             return;
         }
-        session.login(user.id);
-        openMain();
+        if (!FirebaseReady.isReady(this)) {
+            Toast.makeText(this, "Firebase is not configured yet. Add app/google-services.json.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email, pass)
+                .addOnCompleteListener(this, task -> {
+                    if (!task.isSuccessful() || task.getResult().getUser() == null) {
+                        Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String uid = task.getResult().getUser().getUid();
+                    CloudProfileRepository.read(uid, profile -> {
+                        if (profile == null) {
+                            FirebaseAuth.getInstance().signOut();
+                            Toast.makeText(this, "Employee profile not found in Firestore.", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        long id = localDb.registerEmployee(profile.name, profile.email, pass, profile.department);
+                        User local = localDb.findUserByEmail(email);
+                        if (local == null) {
+                            FirebaseAuth.getInstance().signOut();
+                            Toast.makeText(this, "Could not create local employee session.", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        session.login(local.id);
+                        RealtimeActivityLogger.log(uid, "LOGIN", "Employee signed in");
+                        openMain();
+                    });
+                });
     }
 
     private void openMain() {
