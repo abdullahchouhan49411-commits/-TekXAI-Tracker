@@ -20,6 +20,7 @@ import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
 import com.tekxai.tracker.LoginActivity;
+import com.tekxai.tracker.CloudProfilesActivity;
 import com.tekxai.tracker.R;
 import com.tekxai.tracker.db.DatabaseHelper;
 import com.tekxai.tracker.model.User;
@@ -79,6 +80,9 @@ public class ProfileFragment extends Fragment {
                         Toast.LENGTH_LONG).show();
             }
         });
+
+        v.findViewById(R.id.btnCloudProfiles).setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), CloudProfilesActivity.class)));
 
         v.findViewById(R.id.btnLogout).setOnClickListener(x -> {
             if (FirebaseReady.isReady(requireContext()) && FirebaseAuth.getInstance().getCurrentUser() != null) {
