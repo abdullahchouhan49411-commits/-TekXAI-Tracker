@@ -61,12 +61,10 @@ public final class CloudProfileRepository {
     }
     // Live filtered query: non-empty prefix filters by employee name.
     public static ListenerRegistration listenProfiles(String uid, String namePrefix, ProfilesResult callback) {
+        // Restrict the server query to the signed-in user's UID. Apply the name
+        // prefix locally because the query is keyed by UID, not by employee name.
         com.google.firebase.firestore.Query query = FirebaseFirestore.getInstance()
                 .collection(COLLECTION).whereEqualTo("uid", uid);
-        if (namePrefix != null && !namePrefix.trim().isEmpty()) {
-            String prefix = namePrefix.trim();
-            query = query.startAt(prefix).endAt(prefix + "\uf8ff");
-        }
         return query.addSnapshotListener((snapshot, error) -> {
             java.util.List<Profile> profiles = new java.util.ArrayList<>();
             if (snapshot != null) for (DocumentSnapshot doc : snapshot.getDocuments()) {
