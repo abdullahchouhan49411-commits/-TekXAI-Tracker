@@ -182,7 +182,7 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 
 ## Automated Android build and submission downloads
 
-<badge>Latest build: successful</badge>
+**Latest build: successful**
 
 The latest GitHub Actions run completed successfully on **21 December 2026** (commit `9267e8274e0721afca44b2e801f65a60f6b89c2d`). It compiled the Android debug APK, generated the project PDF and 20-slide PowerPoint, assembled the complete Android project ZIP with APK and README, and uploaded exactly three deliverables.
 
