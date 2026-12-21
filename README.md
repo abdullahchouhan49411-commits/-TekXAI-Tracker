@@ -176,9 +176,9 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 
 ## Automated Android build
 
-GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. The workflow uses JDK 21, Android SDK 34 and Gradle 8.13, compiles the debug APK, generates the Gradle wrapper, and packages the full project, README and APK into `CS02310_MAD_7W_TekXAITracker_Project.zip`. It uploads the project ZIP and APK as the `CS02310-MAD-7W-TekXAITracker-Project-Package` artifact.
+GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. It uses JDK 21, Android SDK 34 and Gradle 8.13, generates the Gradle wrapper, builds the APK, creates a PDF with the eight required project sections and screenshot gallery, creates a 20-slide presentation, and packages the complete project, README and APK into `CS02310_MAD_7W_TekXAITracker_Project.zip`. The workflow uploads exactly the three SLATE deliverables as the `CS02310_MAD_7W_TekXAITracker_SLATE_Files` artifact.
 
-To retrieve it, open the repository's **Actions** tab, select the latest **Android build and submission package** run, confirm it succeeded, and download the artifact. The artifact contains the correctly named project ZIP and a separate debug APK. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
+To retrieve it, open the repository's **Actions** tab, select the latest **Build CS02310 SLATE submission files** run, confirm it succeeded, and download the artifact. It contains exactly the project ZIP, slides PPTX and document PDF. The project ZIP itself contains the debug APK and README. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
 
 See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining Firebase setup, device verification and hand-in steps.
 
@@ -231,6 +231,8 @@ See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the detailed use ca
 - The in-app Admin Portal displays all employee accounts, according to the project owner. Direct Firestore profile access remains governed by UID-scoped rules; do not weaken those rules to public access.
 - Remove test/demo data and review privacy requirements before production use.
 - The project currently targets SDK 34 and uses Java 21 compatibility; use a compatible Android Studio/JDK/SDK setup.
+- The course guideline's suggested repository naming convention is `CS02310-<AppName>-<Section>`; the existing public repository URL has been retained to avoid disrupting the team's current link. Rename it manually only if the instructor strictly requires the convention.
+- The visible Git history currently shows commits from one GitHub account. Each team member must add their own genuine contribution commits; no contributor history should be fabricated.
 
 ## Repository
 
