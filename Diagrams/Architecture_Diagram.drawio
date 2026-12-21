@@ -1,0 +1,20 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="tekxai-architecture" name="Architecture Diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="screens" value="Presentation Layer&#xa;SplashActivity • LoginActivity • SignupActivity&#xa;MainActivity • LeaveActivity • LeaveEditActivity • CloudProfilesActivity&#xa;Dashboard • Timesheet • Reports • Documents • Profile Fragments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;" vertex="1" parent="1"><mxGeometry x="250" y="40" width="1050" height="160" as="geometry"/></mxCell>
+        <mxCell id="ui" value="UI Components&#xa;XML Layouts • Material Components • RecyclerView&#xa;Adapters • ViewHolders • MaterialCardView • Glide" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=16;" vertex="1" parent="1"><mxGeometry x="250" y="250" width="1050" height="120" as="geometry"/></mxCell>
+        <mxCell id="domain" value="Application / Domain Layer&#xa;Models: User • Attendance • Report • Leave • HrDocument&#xa;DatabaseHelper • CloudProfileRepository • RealtimeActivityLogger&#xa;SessionManager • TimeUtils • ReminderScheduler • PdfReportGenerator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;" vertex="1" parent="1"><mxGeometry x="250" y="420" width="1050" height="150" as="geometry"/></mxCell>
+        <mxCell id="sqlite" value="SQLite&#xa;users • attendance • reports • leaves • documents" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1"><mxGeometry x="120" y="680" width="300" height="130" as="geometry"/></mxCell>
+        <mxCell id="prefs" value="SharedPreferences&#xa;session • dark_mode • reminders" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1"><mxGeometry x="480" y="680" width="300" height="130" as="geometry"/></mxCell>
+        <mxCell id="firebase" value="Firebase Services&#xa;Authentication • Cloud Firestore&#xa;Realtime Database" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;" vertex="1" parent="1"><mxGeometry x="880" y="660" width="420" height="160" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="screens" target="ui"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="ui" target="domain"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="domain" target="sqlite"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="domain" target="prefs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="domain" target="firebase"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
