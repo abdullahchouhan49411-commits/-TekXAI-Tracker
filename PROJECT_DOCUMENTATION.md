@@ -110,7 +110,7 @@ The application aims to provide employees and administrators with a connected, m
 
 ### Use case diagram
 
-The diagram shows the primary actors and the main application use cases. Firebase Authentication, Firestore and Realtime Database are external services used by the Android application.
+Editable draw.io source: [Diagrams/Use_Case_Diagram.drawio](Diagrams/Use_Case_Diagram.drawio). The diagram shows the primary actors and the main application use cases. Firebase Authentication, Firestore and Realtime Database are external services used by the Android application.
 
 ```mermaid
 flowchart LR
@@ -220,6 +220,8 @@ flowchart LR
 ## 7. Complete Architecture Diagram
 
 ### Architecture and data flow
+
+Editable draw.io source: [Diagrams/Architecture_Diagram.drawio](Diagrams/Architecture_Diagram.drawio).
 
 ```mermaid
 flowchart TB
