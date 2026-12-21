@@ -83,6 +83,7 @@ All three files must show the same team names, SAP IDs and section. The instruct
 ## F. Document and slides content
 
 - [x] Project document source now contains the eight required sections, use-case descriptions, use-case diagram, architecture diagram, database design and screenshot index.
+- [x] Editable draw.io diagram sources are included under `Diagrams/`.
 - [ ] Embed the actual running-app screenshots in the PDF and identify each figure with an accurate caption.
 - [ ] Confirm instructor name and fill it in on document title page and slide 1.
 - [ ] Export the final document as PDF with table of contents and page numbers.
@@ -97,6 +98,7 @@ All three files must show the same team names, SAP IDs and section. The instruct
 - [ ] Download the generated project ZIP and debug APK artifact.
 - [ ] Open the ZIP and confirm it contains the Android Studio project, APK and README.
 - [ ] Install the APK and test signup, login, logout, attendance, timesheet, reports, leave CRUD, profile settings and cloud profiles.
+- [ ] Supply the Android client config file `app/google-services.json` for the correct Firebase project. The current CI artifact excludes this file, so Firebase cloud features will not initialize in that APK until the config is supplied to the build.
 - [ ] Confirm Firebase Authentication, Firestore and Realtime Database are enabled and the correct rules are published.
 - [ ] Confirm Realtime Database activity logging with a newly installed build.
 - [ ] Perform a clean build and final smoke test before upload.
