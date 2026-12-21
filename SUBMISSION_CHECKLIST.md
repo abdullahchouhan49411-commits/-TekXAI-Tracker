@@ -45,7 +45,7 @@ This checklist follows the University of Lahore semester-project guidelines supp
 
 ## C. Lab 1–12 coverage
 
-- [x] Labs 1–2: Java model classes, constructors/accessors, database models and collections. Review exception handling paths during final code review.
+- [x] Labs 1–2: Java model classes, constructors/accessors and collections; SQLite leave CRUD catches database exceptions and Firebase operations expose success/failure callbacks. Review remaining DB calls during final code review.
 - [x] Lab 3: Android project structure, XML controls, view lookup, listeners, validation and Toasts.
 - [x] Lab 4: ImageView, Glide, local vector resources, Intents, lifecycle refresh and wave UI.
 - [x] Lab 5: Animated splash, custom launcher icon, validated Sign Up/Sign In and Intent extras.
