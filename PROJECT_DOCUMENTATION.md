@@ -21,6 +21,7 @@ TekXAI Tracker is a native Android employee-management application built with Ja
 
 - Employee registration, login and logout
 - Employee profile management
+- Admin Portal account overview; the project owner confirms that the portal displays all employee accounts
 - Attendance check-in/check-out and timesheets
 - Daily work reports and report history
 - Leave request workflow
@@ -80,7 +81,7 @@ To verify later:
 
 ## 6. Security and known limitations
 
-- Firestore employee profile access is currently UID-scoped; organization-wide administrator access is not implemented.
+- The project owner confirms that the in-app Admin Portal displays all employee accounts. This is distinct from direct Firestore access: the documented Firestore profile rules remain UID-scoped, so the portal's all-account view should not be described as unrestricted Firestore access.
 - Realtime Database activity logs are intended to be UID-scoped.
 - Do not weaken database rules to public access.
 - SQLite demo accounts are for demonstration only; Firebase Authentication handles real cloud account credentials.
@@ -90,7 +91,7 @@ To verify later:
 
 The repository contains implementations for the major app areas listed above. The README includes a lab/coursework feature mapping, but the exact official assignment rubric was not provided for independent requirement-by-requirement confirmation.
 
-The README distinguishes owner-confirmed tests from source-code features that still need final end-to-end testing. In particular, Realtime Database activity logging remains an outstanding verification item. Therefore, this project should **not** be described as fully tested or as having every requirement conclusively verified.
+The README distinguishes owner-confirmed behavior from source-code features that still need final end-to-end testing. The project owner confirms that the in-app Admin Portal displays all employee accounts. Realtime Database activity logging remains an outstanding verification item. Therefore, this project should **not** be described as fully tested or as having every requirement conclusively verified.
 
 ## 8. Build and run
 
