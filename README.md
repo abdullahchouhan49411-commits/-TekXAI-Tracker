@@ -184,9 +184,9 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 
 **Latest build: successful**
 
-The latest GitHub Actions run completed successfully on **21 December 2026** (commit `9267e8274e0721afca44b2e801f65a60f6b89c2d`). It compiled the Android debug APK, generated the project PDF and 20-slide PowerPoint, assembled the complete Android project ZIP with APK and README, and uploaded exactly three deliverables.
+The latest GitHub Actions run completed successfully on **21 December 2026** (commit `ffe8ed50cb36f24e3f8db5eacfff5c8d3dbb9918`). It compiled the Android debug APK, generated the project PDF and 20-slide PowerPoint, assembled the complete Android project ZIP with APK and README, and uploaded exactly three deliverables.
 
-**[Open the latest successful build and download the submission files](https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker/actions/runs/50785818196)**
+**[Open the latest successful build and download the submission files](https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker/actions/runs/50787931370)**
 
 On that page, scroll to **Artifacts** and download `CS02310_MAD_7W_TekXAITracker_SLATE_Files`. The archive contains:
 1. `CS02310_MAD_7W_TekXAITracker_Project.zip` — complete Android Studio project, source code, Gradle wrapper, screenshots, diagrams, README and debug APK.
