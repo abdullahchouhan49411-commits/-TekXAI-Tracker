@@ -2,7 +2,17 @@
 
 TekXAI Tracker is a native Android application built with **Java** for employee attendance, timesheets, daily work reports, leave requests, HR documents and employee profiles. The project combines local SQLite storage for day-to-day tracker data with Firebase Authentication and Firebase cloud services for employee accounts, profile data and activity logging.
 
-> **Project status:** The repository contains the application source, Firebase rules, Gradle configuration and an application screenshot gallery. The project owner has manually tested employee registration and login and confirmed that newly registered users and their profile information appear in Firebase. Other features below are described from the implementation in the repository; they should be considered implementation coverage, not a claim that every workflow has been independently acceptance-tested.
+> **Project status:** The repository contains the Android application source, Firebase rules, Gradle configuration and the screenshot gallery. The project owner has manually tested employee registration and login and confirmed that newly registered users and their profile information appear in Firebase. Other workflows are documented according to the source code and are not presented as independently tested unless explicitly marked below.
+
+## Section and team
+
+**Section:** 7W
+
+| Team member | Student ID |
+|---|---:|
+| Abdullah Khan Chouhan | 70147347 |
+| Muhammad Saad Hashmi | 70146346 |
+| Hamza Abid | 70147536 |
 
 ## Contents
 
@@ -24,7 +34,7 @@ TekXAI Tracker is a native Android application built with **Java** for employee 
 - Employee sign-up with input validation and Firebase Email/Password authentication.
 - Employee sign-in and sign-out.
 - Employee profile records are stored in Cloud Firestore.
-- A cloud profiles screen provides profile listing, name filtering, editing and confirmed deletion.
+- A Firestore profile screen provides read, create/update and confirmed deletion for the currently authenticated user's own profile.
 - A local SQLite demo login path remains available for offline evaluation.
 
 ### Attendance and work tracking
@@ -102,7 +112,7 @@ The application uses local and cloud storage for different purposes:
 - **SQLite:** users/demo data, attendance, reports, HR documents, leave records and CEO reports.
 - **SharedPreferences:** local session and user-interface preferences.
 - **Firebase Authentication:** email/password account authentication.
-- **Cloud Firestore:** employee profile documents in the `employee_profiles` collection, keyed by Firebase user UID.
+- **Cloud Firestore:** employee profile documents in the `employee_profiles` collection, keyed by Firebase user UID. The current repository rules and profile screen are UID-scoped; they do not provide organization-wide administrator access to every employee profile.
 - **Firebase Realtime Database:** account activity events under `activity_logs/{uid}`.
 
 ### Firebase project configuration
@@ -126,10 +136,10 @@ The Google Services Gradle plugin is applied conditionally when `app/google-serv
 
 | Service | Path / collection | Purpose |
 |---|---|---|
-| Cloud Firestore | `employee_profiles/{uid}` | Employee profile data |
+| Cloud Firestore | `employee_profiles/{uid}` | The signed-in user's employee profile |
 | Realtime Database | `activity_logs/{uid}` | Authenticated user's activity events |
 
-The supplied rules restrict profile and activity-log access to the authenticated user matching the UID. Review and adapt the rules before production deployment, especially if administrators need organization-wide access.
+The supplied rules restrict profile and activity-log access to the authenticated user matching the UID. This is suitable for per-user access but means an administrator cannot currently browse or manage all employees' cloud profiles. Implement and test role-based authorization (for example, trusted custom claims) before adding organization-wide admin access. Do not solve this by making the collections publicly readable or writable.
 
 ## Setup and configuration
 
@@ -177,8 +187,8 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 - [ ] Daily agenda and report submission/history.
 - [ ] Leave request creation, editing, deletion and status changes.
 - [ ] HR document listing.
-- [ ] Firestore profile list, live updates, edit and delete.
-- [ ] Realtime Database activity log writes.
+- [ ] Firestore profile read/create/update/delete and live listener on a configured device. Current access is limited to the signed-in user's own UID; organization-wide admin listing is not implemented.
+- [ ] Realtime Database activity-log writes and verify the resulting `activity_logs/{uid}` records in Firebase Console.
 - [ ] Notifications/reminders and PDF report generation.
 - [ ] Firebase security rules with employee and administrator use cases.
 
@@ -208,7 +218,7 @@ The following mapping summarizes the implementation areas represented in the pro
 - Never store real employee passwords in SQLite or source code. Firebase Authentication should handle real account passwords.
 - The SQLite database includes seeded demo users for local/offline demonstration. Treat those credentials as demo-only and do not use them in a production deployment.
 - Apply and test Firebase Security Rules before storing real employee information.
-- The current Firestore rules are owner-UID scoped. If an admin dashboard must read every employee profile, implement a deliberate role-based authorization model rather than weakening rules to public access.
+- The current Firestore rules and profile UI are owner-UID scoped. The profile listener's name-prefix filter should be validated/fixed before relying on search; administrator-wide profile listing is not implemented. If an admin dashboard must read every employee profile, implement a deliberate role-based authorization model rather than weakening rules to public access.
 - Remove test/demo data and review privacy requirements before production use.
 - The project currently targets SDK 34 and uses Java 21 compatibility; use a compatible Android Studio/JDK/SDK setup.
 
