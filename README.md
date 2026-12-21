@@ -1,70 +1,217 @@
-# TekXAI Tracker – Android Application
+# TekXAI Tracker — Android Employee Management App
 
-TekXAI Tracker is a native Java Android employee-management app for shift attendance, timesheets, daily reports, leave requests, HR documents and employee profiles. It uses SQLite for offline-first operational data, SharedPreferences for session/preferences, and Firebase services for cloud authentication, profile documents and activity logs.
+TekXAI Tracker is a native Android application built with **Java** for employee attendance, timesheets, daily work reports, leave requests, HR documents and employee profiles. The project combines local SQLite storage for day-to-day tracker data with Firebase Authentication and Firebase cloud services for employee accounts, profile data and activity logging.
 
-## Main features
+> **Project status:** The repository contains the application source, Firebase rules, Gradle configuration and an application screenshot gallery. The project owner has manually tested employee registration and login and confirmed that newly registered users and their profile information appear in Firebase. Other features below are described from the implementation in the repository; they should be considered implementation coverage, not a claim that every workflow has been independently acceptance-tested.
 
-- Animated splash screen and custom vector launcher icon.
-- Employee/admin sign-in, validated Firebase employee registration, and logout.
-- Offline demo accounts for evaluating the existing local SQLite workflow.
-- Bottom navigation with Dashboard, Timesheet, Reports, Documents and Profile fragments.
-- Attendance check-in/check-out, timesheet history, daily reporting and leave management.
-- Profile settings, dark mode, reminders and notification test.
-- Firestore employee-profile CRUD screen with live name filtering, edit and confirmed delete.
-- Realtime Database activity log for registration, login and logout events.
-- Glide-powered remote team image plus local vector assets and a wave-style sign-in header.
+## Contents
 
-## Lab coverage (1–12)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Technology stack](#technology-stack)
+- [Application structure](#application-structure)
+- [Data storage and Firebase](#data-storage-and-firebase)
+- [Setup and configuration](#setup-and-configuration)
+- [Build and run](#build-and-run)
+- [Testing and verification](#testing-and-verification)
+- [Lab / coursework coverage](#lab--coursework-coverage)
+- [Security and project notes](#security-and-project-notes)
 
-| Lab | Evidence in TekXAI Tracker |
+## Features
+
+### Authentication and employee profiles
+- Splash screen checks the current Firebase Authentication session.
+- Employee sign-up with input validation and Firebase Email/Password authentication.
+- Employee sign-in and sign-out.
+- Employee profile records are stored in Cloud Firestore.
+- A cloud profiles screen provides profile listing, name filtering, editing and confirmed deletion.
+- A local SQLite demo login path remains available for offline evaluation.
+
+### Attendance and work tracking
+- Dashboard with employee tracker information.
+- Shift-aware attendance check-in and check-out.
+- Timesheet history and work-time calculations, including break and idle-time fields.
+- Daily agenda and report submission.
+- Report history and administrative report listing.
+- Leave requests with pending/approved status, editing and deletion of pending requests.
+
+### HR and app utilities
+- HR documents including employment and policy documents.
+- Employee profile and settings screen.
+- Dark-mode preference.
+- Reminder scheduling and notification test functionality.
+- PDF report generation utility.
+- Realtime Database activity logging for account events.
+- RecyclerView-based lists, Material components and local vector resources.
+
+## Screenshots
+
+The screenshots below are already stored in the repository under [`Screenshots/`](Screenshots/). They are included here as a visual walkthrough of the submitted application. The filenames are kept as uploaded so the original evidence is preserved.
+
+| Application screenshots | Application screenshots |
 |---|---|
-| 1–2 Java/OOP | Java model classes (User, Attendance, Leave, Report, HrDocument), database helper, collections and structured methods. |
-| 3 Android app | Activities, XML layouts, findViewById, listeners, input validation and Toast feedback. |
-| 4 Images, intents, lifecycle, wave UI | Local vector icon, Glide remote image in ProfileFragment, activity navigation, lifecycle callbacks and wave sign-in header. |
-| 5 Splash, icon, signup/signin | SplashActivity, vector launcher icon, SignupActivity, LoginActivity and validation. |
-| 6 Bottom navigation/fragments | MainActivity BottomNavigationView with five fragments. |
-| 7 RecyclerView/CardView/ScrollView | Existing document, report, leave and timesheet lists; scrollable forms and profile CRUD list. |
-| 8 Intent data/SharedPreferences | Activity navigation and SessionManager for login, dark mode and reminders. |
-| 9 Realtime Database | RealtimeActivityLogger writes account activity events to activity_logs/{uid}. |
-| 10 Firestore integration/live updates | CloudProfileRepository reads/writes employee_profiles and uses addSnapshotListener for live filtered updates. |
-| 11 Firebase Authentication | SignupActivity creates email/password accounts; LoginActivity signs in; SplashActivity checks auth state; ProfileFragment signs out. |
-| 12 Firestore CRUD | CloudProfilesActivity creates/reads/updates/deletes profile documents, confirms deletion and supports name filtering. |
+| ![Application screenshot 01](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.19%20PM.jpeg) | ![Application screenshot 02](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.20%20PM.jpeg) |
+| ![Application screenshot 03](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.21%20PM.jpeg) | ![Application screenshot 04](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.22%20PM.jpeg) |
+| ![Application screenshot 05](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.23%20PM.jpeg) | ![Application screenshot 06](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.24%20PM.jpeg) |
+| ![Application screenshot 07](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.24%20PM%20(1).jpeg) | ![Application screenshot 08](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.25%20PM.jpeg) |
+| ![Application screenshot 09](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.25%20PM%20(1).jpeg) | ![Application screenshot 10](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.26%20PM.jpeg) |
+| ![Application screenshot 11](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.26%20PM%20(1).jpeg) | ![Application screenshot 12](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.27%20PM.jpeg) |
+| ![Application screenshot 13](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.28%20PM.jpeg) | ![Application screenshot 14](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.32%20PM.jpeg) |
+| ![Application screenshot 15](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.32%20PM%20(1).jpeg) | ![Application screenshot 16](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.36%20PM.jpeg) |
 
-## Technologies
+## Technology stack
 
-- Java, Android SDK, AndroidX and Material Components
-- SQLite for operational attendance, leave, report and document data
-- Firebase Authentication, Cloud Firestore and Realtime Database
-- Glide for remote image loading
-- Gradle and Android Studio
+| Area | Technology |
+|---|---|
+| Language | Java |
+| Platform | Android |
+| Build system | Gradle |
+| UI | AndroidX, Material Components, XML layouts |
+| Lists | RecyclerView, CardView |
+| Local database | SQLite via `SQLiteOpenHelper` |
+| Session and preferences | SharedPreferences |
+| Authentication | Firebase Authentication (Email/Password) |
+| Cloud profile data | Cloud Firestore |
+| Activity events | Firebase Realtime Database |
+| Image loading | Glide |
+| PDF output | Android PDF utilities |
 
-## Firebase setup (required for cloud features)
+## Application structure
 
-1. Open the Firebase project for Android package name `com.tekxai.tracker`.
-2. Enable Email/Password in Firebase Authentication.
-3. Create a Cloud Firestore database and enable Realtime Database.
-4. Download the Android `google-services.json` for package `com.tekxai.tracker`.
-5. Copy it to `app/google-services.json` (do not rename it).
-6. Sync Gradle and run the app.
-7. Publish the included `firestore.rules` and `database.rules.json` in Firebase Console before using real employee data.
+Main source package: `app/src/main/java/com/tekxai/tracker/`
 
-The Gradle script applies the Google Services plugin only when `app/google-services.json` exists. Firebase dependencies are included, but cloud features cannot authenticate or sync until the Firebase configuration and database rules are set up.
+| Component | Responsibility |
+|---|---|
+| `SplashActivity` | Startup and authentication-session routing |
+| `LoginActivity` | User sign-in |
+| `SignupActivity` | Employee registration and profile creation |
+| `MainActivity` | Main navigation host |
+| `CloudProfilesActivity` | Firestore employee profile management |
+| `LeaveActivity` | Leave request workflow |
+| `ui/` | Dashboard, timesheet, reports, documents and profile fragments/adapters |
+| `db/DatabaseHelper` | SQLite schema, seed data and local CRUD operations |
+| `cloud/CloudProfileRepository` | Firestore profile operations and live snapshot listener |
+| `cloud/RealtimeActivityLogger` | Realtime Database account activity logging |
+| `model/` | User, Attendance, Leave, Report and HrDocument models |
+| `util/` | Session, time, notifications, reminders, PDF and UI helpers |
 
-## Run locally
+## Data storage and Firebase
 
-1. Clone the repository and open it in Android Studio.
-2. Add the Firebase configuration as described above for cloud features.
-3. Sync Gradle.
-4. Run the `app` configuration on an Android emulator or device (Android 7.0 / API 24 or newer).
-5. Verify the splash-to-login/signup-to-main-to-logout flow.
+The application uses local and cloud storage for different purposes:
 
-## Demo access
+- **SQLite:** users/demo data, attendance, reports, HR documents, leave records and CEO reports.
+- **SharedPreferences:** local session and user-interface preferences.
+- **Firebase Authentication:** email/password account authentication.
+- **Cloud Firestore:** employee profile documents in the `employee_profiles` collection, keyed by Firebase user UID.
+- **Firebase Realtime Database:** account activity events under `activity_logs/{uid}`.
 
-The existing local demo accounts are seeded by SQLite for offline evaluation. Use the Employee or Admin buttons on the login screen to fill the demo credentials. Do not use demo passwords as production credentials.
+### Firebase project configuration
 
-## Notes
+The Android application ID is `com.tekxai.tracker`. Firebase cloud functionality requires a Firebase project configured for this exact package name and its matching Android configuration file.
 
-- The repository does not include `google-services.json`; each Firebase project owner must download the matching configuration from their Firebase console.
-- Deploy `firestore.rules` to Firestore Rules and `database.rules.json` to Realtime Database Rules. These rules scope profile and activity-log access to the authenticated owner.
-- Firebase Authentication Email/Password must be enabled in the Firebase console.
-- Test all cloud operations with an emulator/device after Firebase configuration. A successful Gradle build alone does not verify cloud rules or runtime behavior.
+1. Open the Firebase Console and select or create the Firebase project.
+2. Add an Android app with package name `com.tekxai.tracker`.
+3. Enable **Email/Password** under Authentication → Sign-in method.
+4. Create/enable Cloud Firestore.
+5. Create/enable Realtime Database.
+6. Download the Android `google-services.json`.
+7. Place the file at `app/google-services.json` in the project.
+8. Publish the repository's `firestore.rules` in Firestore Rules.
+9. Publish `database.rules.json` in Realtime Database Rules.
+10. Sync Gradle, install the app and test cloud operations using the configured Firebase project.
+
+The Google Services Gradle plugin is applied conditionally when `app/google-services.json` exists. The repository intentionally does **not** include this project-specific configuration file.
+
+### Firebase database paths
+
+| Service | Path / collection | Purpose |
+|---|---|---|
+| Cloud Firestore | `employee_profiles/{uid}` | Employee profile data |
+| Realtime Database | `activity_logs/{uid}` | Authenticated user's activity events |
+
+The supplied rules restrict profile and activity-log access to the authenticated user matching the UID. Review and adapt the rules before production deployment, especially if administrators need organization-wide access.
+
+## Setup and configuration
+
+### Prerequisites
+
+- Android Studio with Android SDK support.
+- JDK 21 (the app module configures Java source and target compatibility to Java 21).
+- Android SDK Platform 34 for compilation.
+- Android device or emulator running Android 7.0 (API 24) or newer.
+- Firebase project and `google-services.json` for cloud-backed functionality.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker.git
+cd -TekXAI-Tracker
+```
+
+Then open the project folder in Android Studio, add the Firebase configuration if cloud features are required, and allow Gradle to sync.
+
+## Build and run
+
+1. Open the cloned project in Android Studio.
+2. Confirm the Gradle JDK is set to JDK 21.
+3. Add `app/google-services.json` for Firebase functionality.
+4. Sync the project with Gradle.
+5. Select an Android emulator or connected device (API 24+).
+6. Run the `app` configuration.
+7. Test registration, login, navigation and the required app workflows.
+
+A successful build confirms compilation only; it does not by itself prove Firebase rules, network operations or every runtime workflow.
+
+## Testing and verification
+
+### Manually confirmed by the project owner
+
+- [x] Creating a new employee account through the app.
+- [x] Logging in with the newly created account.
+- [x] Seeing the registered user's name and profile information in Firebase.
+
+### Implemented in the repository — perform final device verification
+
+- [ ] Logout and session restoration after restarting the app.
+- [ ] Attendance check-in/check-out and timesheet calculations.
+- [ ] Daily agenda and report submission/history.
+- [ ] Leave request creation, editing, deletion and status changes.
+- [ ] HR document listing.
+- [ ] Firestore profile list, live updates, edit and delete.
+- [ ] Realtime Database activity log writes.
+- [ ] Notifications/reminders and PDF report generation.
+- [ ] Firebase security rules with employee and administrator use cases.
+
+The checklist distinguishes owner-confirmed testing from workflows that are present in source code but still need a final end-to-end test on the target Firebase project/device.
+
+## Lab / coursework coverage
+
+The following mapping summarizes the implementation areas represented in the project source. Confirm the exact wording against the instructor's official rubric before submission.
+
+| Lab | Project evidence |
+|---|---|
+| 1–2: Java and OOP | Java model classes, methods, collections and database helper |
+| 3: Android fundamentals | Activities, XML layouts, view lookup, listeners, validation and Toast feedback |
+| 4: Images, intents and lifecycle | Glide image loading, vector assets, activity navigation and lifecycle callbacks |
+| 5: Splash, app icon and authentication screens | SplashActivity, launcher resources, SignupActivity and LoginActivity |
+| 6: Bottom navigation and fragments | MainActivity with Dashboard, Timesheet, Reports, Documents and Profile destinations |
+| 7: RecyclerView and cards | Adapters and lists for attendance, reports, leave and documents |
+| 8: Intents and preferences | Activity navigation and SessionManager preferences |
+| 9: Realtime Database | RealtimeActivityLogger and per-user activity log path |
+| 10: Firestore integration | CloudProfileRepository and snapshot listener for profile updates |
+| 11: Firebase Authentication | Firebase account creation, sign-in, session check and sign-out |
+| 12: Firestore CRUD | CloudProfilesActivity profile create/read/update/delete and name filtering |
+
+## Security and project notes
+
+- Never commit `app/google-services.json` if it contains project configuration you do not want public; keep it out of public repositories where appropriate.
+- Never store real employee passwords in SQLite or source code. Firebase Authentication should handle real account passwords.
+- The SQLite database includes seeded demo users for local/offline demonstration. Treat those credentials as demo-only and do not use them in a production deployment.
+- Apply and test Firebase Security Rules before storing real employee information.
+- The current Firestore rules are owner-UID scoped. If an admin dashboard must read every employee profile, implement a deliberate role-based authorization model rather than weakening rules to public access.
+- Remove test/demo data and review privacy requirements before production use.
+- The project currently targets SDK 34 and uses Java 21 compatibility; use a compatible Android Studio/JDK/SDK setup.
+
+## Repository
+
+[View the TekXAI Tracker source code on GitHub](https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker)
