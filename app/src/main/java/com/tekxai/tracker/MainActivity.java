@@ -27,6 +27,8 @@ import com.tekxai.tracker.util.SessionManager;
 
 public class MainActivity extends AppCompatActivity {
 
+    public static final String EXTRA_WELCOME_NAME = "com.tekxai.tracker.EXTRA_WELCOME_NAME";
+
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
@@ -41,6 +43,11 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_main);
+        String welcomeName = getIntent().getStringExtra(EXTRA_WELCOME_NAME);
+        if (welcomeName != null && !welcomeName.trim().isEmpty()) {
+            android.widget.Toast.makeText(this, "Welcome, " + welcomeName + "!",
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
 
         setupReminders(session);
 
