@@ -89,6 +89,21 @@ public class LeaveActivity extends AppCompatActivity {
                             Toast.LENGTH_SHORT).show();
 
                     load();
+                }, new LeaveAdapter.OnEmployeeAction() {
+                    @Override public void onEdit(Leave leave) { showApplyDialog(leave); }
+                    @Override public void onDelete(Leave leave) {
+                        new MaterialAlertDialogBuilder(LeaveActivity.this)
+                                .setTitle("Delete leave request?")
+                                .setMessage("This pending request will be permanently deleted.")
+                                .setNegativeButton("Cancel", null)
+                                .setPositiveButton("Delete", (dialog, which) -> {
+                                    boolean deleted = db.deleteLeave(leave.id, user.id);
+                                    Toast.makeText(LeaveActivity.this,
+                                            deleted ? "Leave request deleted" : "Could not delete request",
+                                            Toast.LENGTH_SHORT).show();
+                                    load();
+                                }).show();
+                    }
                 }));
 
         tvEmpty.setVisibility(
@@ -96,7 +111,9 @@ public class LeaveActivity extends AppCompatActivity {
         );
     }
 
-    private void showApplyDialog() {
+    private void showApplyDialog() { showApplyDialog(null); }
+
+    private void showApplyDialog(Leave existing) {
 
         View v = getLayoutInflater()
                 .inflate(R.layout.dialog_leave, null);
@@ -119,9 +136,15 @@ public class LeaveActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_dropdown_item,
                 types
         ));
+        if (existing != null) {
+            for (int i = 0; i < types.length; i++) {
+                if (types[i].equals(existing.type)) spType.setSelection(i);
+            }
+            etReason.setText(existing.reason);
+        }
 
-        final String[] from = {TimeUtils.today()};
-        final String[] to = {TimeUtils.today()};
+        final String[] from = {existing == null ? TimeUtils.today() : existing.startDate};
+        final String[] to = {existing == null ? TimeUtils.today() : existing.endDate};
 
         btnFrom.setText("From: " +
                 TimeUtils.formatLongDay(from[0]));
@@ -144,7 +167,7 @@ public class LeaveActivity extends AppCompatActivity {
                 }));
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Apply for Leave")
+                .setTitle(existing == null ? "Apply for Leave" : "Edit Leave Request")
                 .setView(v)
                 .setPositiveButton("Submit", null)
                 .setNegativeButton("Cancel", null)
@@ -173,17 +196,16 @@ public class LeaveActivity extends AppCompatActivity {
                         return;
                     }
 
-                    db.addLeave(
-                            user.id,
-                            from[0],
-                            to[0],
-                            types[spType.getSelectedItemPosition()],
-                            reason
-                    );
-
-                    Toast.makeText(this,
-                            "Leave request submitted",
-                            Toast.LENGTH_SHORT).show();
+                    if (existing == null) {
+                        db.addLeave(user.id, from[0], to[0],
+                                types[spType.getSelectedItemPosition()], reason);
+                        Toast.makeText(this, "Leave request submitted", Toast.LENGTH_SHORT).show();
+                    } else {
+                        boolean updated = db.updateLeave(existing.id, user.id, from[0], to[0],
+                                types[spType.getSelectedItemPosition()], reason);
+                        Toast.makeText(this, updated ? "Leave request updated" :
+                                "Only pending requests can be edited", Toast.LENGTH_SHORT).show();
+                    }
 
                     dialog.dismiss();
                     load();
