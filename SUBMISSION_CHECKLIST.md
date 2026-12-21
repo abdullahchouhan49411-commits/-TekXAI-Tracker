@@ -1,51 +1,107 @@
-# TekXAI Tracker — Final Submission Checklist
+# CS02310 — Final Submission Checklist
 
-This checklist is a practical handover guide for the current repository. It is not a substitute for the instructor's official rubric. Mark an item complete only after the corresponding check has actually been performed.
+**Project:** TekXAI Tracker  
+**Section:** 7W  
+**Course:** Mobile Application Development (CS02310), Fall 2026  
+**Repository:** https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker
 
-## Repository contents
+This checklist follows the University of Lahore semester-project guidelines supplied by the team. It deliberately separates source-code evidence, owner-confirmed behavior and checks that still require a real device/Firebase run.
 
-- [x] Android Java application source and XML resources are committed.
-- [x] Firebase Firestore and Realtime Database security rules are included.
-- [x] README and project documentation are included.
-- [x] Application screenshots are included in `Screenshots/`.
-- [x] Project presentation is included at the repository root.
-- [x] GitHub Actions Android debug-build workflow is included.
+## Team details
 
-## Required owner / Firebase setup before demonstration
+| Team member | SAP ID |
+|---|---:|
+| Abdullah Khan Chouhan | 70147347 |
+| Muhammad Saad Hashmi | 70146346 |
+| Hamza Abid | 70147536 |
 
-- [ ] Confirm the Firebase project used for the demonstration is the intended project.
-- [ ] Confirm the Android Firebase app uses package `com.tekxai.tracker`.
-- [ ] Add the matching `app/google-services.json` to the local build environment. Do not commit it to a public repository if it exposes project-specific configuration.
-- [ ] Enable Firebase Email/Password Authentication, Cloud Firestore and Realtime Database.
-- [ ] Publish `firestore.rules` and `database.rules.json` to their matching Firebase services.
-- [ ] Keep database rules UID-scoped; do not make employee data public to bypass permission errors.
+**Instructor:** Add the instructor's full name to the final PDF title page and slide 1.
 
-## Final app verification on a real device or emulator
+## A. Application requirements
 
-- [ ] Build and install the latest source (not an older installed APK).
-- [x] Employee account registration and login were reported as tested by the project owner.
-- [x] The project owner confirms the in-app Admin Portal displays all employee accounts.
-- [ ] Verify a newly registered account's profile is present in the intended Firebase project.
-- [ ] Verify a new `activity_logs/{uid}` record appears in Realtime Database after registration. The logger has success/failure callbacks, but persistence must be checked in the configured project.
-- [ ] Verify logout and session restoration.
-- [ ] Verify attendance check-in/check-out and timesheet calculations.
-- [ ] Verify daily reports and report history.
-- [ ] Verify leave request create/edit/delete/status flows.
-- [ ] Verify HR documents and profile/settings screens.
-- [ ] Verify reminders/notifications and PDF export.
-- [ ] Verify app behavior with network unavailable and restored, where applicable.
+- [x] Native Android application with animated splash screen and custom vector launcher icon.
+- [x] Firebase email/password Sign Up and Login screens with input validation.
+- [x] Logout option and startup routing based on saved session / Firebase current user.
+- [x] Main screen with BottomNavigationView and five fragments (Dashboard, Timesheet, Reports, Documents, Profile).
+- [x] RecyclerView-based lists with adapters/ViewHolders and MaterialCardView list items.
+- [x] Profile/settings screen saves dark-mode and reminder preferences using SharedPreferences.
+- [x] Intent data passing: signup welcome name and selected leave record passed to destination screens.
+- [x] Toasts, field validation and delete confirmation dialogs are implemented for leave deletion and cloud profile deletion.
+- [x] Material-based UI, vector/local assets, online image loading with Glide, and a wave header.
+- [x] More than eight distinct Activity/Fragment screens are present in source (six Activities including LeaveEditActivity, plus five main fragments).
+- [ ] Run every screen on an emulator/physical device and confirm no crashes.
 
-## Build artifact and submission
+## B. CRUD and persistence
 
-- [ ] Open the GitHub Actions tab and confirm the latest **Android build** workflow completed successfully.
-- [ ] Download the `tekxai-tracker-debug-apk` artifact from the successful workflow run.
-- [ ] Install that APK and do a final smoke test before sharing it.
-- [ ] Submit the repository URL, APK (if requested), presentation and any required report through the instructor's official submission channel.
-- [ ] Confirm the instructor's exact rubric, naming convention, deadline and required submission format.
+- [x] Main operational record: leave request (id, user, date range, type, reason and status) is stored in SQLite.
+- [x] Create leave request with validation and Toast.
+- [x] Read/list leave requests and show an empty-list message.
+- [x] Update a pending leave request in a dedicated edit Activity; selected record is passed using Intent extras.
+- [x] Delete a pending leave request only after confirmation.
+- [x] Local SQLite persistence is implemented through SQLiteOpenHelper.
+- [x] Firebase Firestore profile create/read/update/delete is implemented for the authenticated user's own profile, including delete confirmation and live snapshot listener.
+- [ ] Verify leave CRUD and persistence after closing/reopening the app on a device.
+- [ ] Verify Firestore CRUD against the target Firebase project and published security rules.
 
-## Important limitations
+## C. Lab 1–12 coverage
 
-- A successful compile proves that source code compiles; it does not prove Firebase connectivity, security-rule correctness or all runtime workflows.
-- A GitHub commit does not update an APK already installed on a phone.
-- The current repository does not include a release-signing keystore. The CI artifact is a debug APK for evaluation/testing, not a signed production release.
-- The official coursework rubric was not present in the materials available during this repository review. Coursework mapping in the README is therefore a best-effort project map, not a verified grading checklist.
+- [x] Labs 1–2: Java model classes, constructors/accessors, database models and collections. Review exception handling paths during final code review.
+- [x] Lab 3: Android project structure, XML controls, view lookup, listeners, validation and Toasts.
+- [x] Lab 4: ImageView, Glide, local vector resources, Intents, lifecycle refresh and wave UI.
+- [x] Lab 5: Animated splash, custom launcher icon, validated Sign Up/Sign In and Intent extras.
+- [x] Lab 6: Bottom navigation and five fragments loaded through FragmentManager.
+- [x] Lab 7: RecyclerView, Adapter, ViewHolder, MaterialCardView and ScrollView/NestedScrollView.
+- [x] Lab 8: Intent data passing and SharedPreferences session/preferences.
+- [x] Lab 9: Realtime Database activity logger for SIGN_UP, LOGIN and LOGOUT.
+- [x] Lab 10: Firestore profile persistence, reads and addSnapshotListener.
+- [x] Lab 11: Firebase Authentication registration/login/logout and startup current-user check.
+- [x] Lab 12: Firestore profile CRUD with confirmation and name-prefix filter; SQLite leave CRUD also available.
+- [ ] Confirm Realtime Database activity_logs/{uid} records appear in the intended Firebase Console after a fresh installed build.
+
+## D. GitHub repository
+
+- [x] Public GitHub repository contains Android source, resources, Gradle files, Firebase rules, README and screenshots.
+- [x] README includes app description, team/SAP details, screenshots, tools, run steps and lab mapping.
+- [x] .gitignore excludes build output, Gradle state, local.properties, Firebase project config and signing keys.
+- [x] README and detailed project document are committed.
+- [ ] Every team member must make their own genuine contribution commits. The visible history currently shows commits under one GitHub account only; do not fabricate commits or attribute work to teammates.
+- [ ] Confirm the repository remains public through result announcement.
+
+## E. Exactly three files for SLATE
+
+Upload exactly these three files to SLATE (not the GitHub repository itself):
+
+1. **Project ZIP:** `CS02310_MAD_7W_TekXAITracker_Project.zip`  
+   Must contain complete Android Studio project, APK and README. GitHub Actions is configured to build and package it. Download the artifact only after the workflow succeeds.
+2. **Slides PPTX:** `CS02310_MAD_7W_TekXAITracker_Slides.pptx`  
+   At least 18 slides. Must include all eight required sections and the GitHub link on slide 1.
+3. **Document PDF:** `CS02310_MAD_7W_TekXAITracker_Document.pdf`  
+   Must include a title page, table of contents, page numbers and all eight required sections. GitHub link and all team names/SAP IDs must be on the title page.
+
+All three files must show the same team names, SAP IDs and section. The instructor name must be filled in on the PDF title page and slide 1.
+
+## F. Document and slides content
+
+- [x] Project document source now contains the eight required sections, use-case descriptions, use-case diagram, architecture diagram, database design and screenshot index.
+- [ ] Embed the actual running-app screenshots in the PDF and identify each figure with an accurate caption.
+- [ ] Confirm instructor name and fill it in on document title page and slide 1.
+- [ ] Export the final document as PDF with table of contents and page numbers.
+- [ ] Confirm presentation has at least 18 slides and covers all eight required items.
+- [ ] Confirm the GitHub repository link is on the first slide.
+- [ ] Confirm every team member's name and SAP ID appears in all three submission files.
+- [ ] Every team member prepares to present and answer individual viva questions in English.
+
+## G. Build and final demonstration
+
+- [ ] GitHub Actions run completes successfully.
+- [ ] Download the generated project ZIP and debug APK artifact.
+- [ ] Open the ZIP and confirm it contains the Android Studio project, APK and README.
+- [ ] Install the APK and test signup, login, logout, attendance, timesheet, reports, leave CRUD, profile settings and cloud profiles.
+- [ ] Confirm Firebase Authentication, Firestore and Realtime Database are enabled and the correct rules are published.
+- [ ] Confirm Realtime Database activity logging with a newly installed build.
+- [ ] Perform a clean build and final smoke test before upload.
+- [ ] Upload exactly three files to SLATE before the deadline.
+
+## Important
+
+A source-code implementation is not proof of successful runtime behavior. A successful CI compile is not proof of Firebase connectivity or crash-free use. Do not mark the unchecked runtime, screenshot, instructor, teammate-contribution or SLATE items complete until they have actually been completed.
