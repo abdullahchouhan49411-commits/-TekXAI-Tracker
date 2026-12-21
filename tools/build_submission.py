@@ -4,6 +4,10 @@ from pathlib import Path
 from datetime import datetime
 import re, math, os
 from PIL import Image, ImageDraw, ImageFont
+try:
+    import pytesseract
+except Exception:
+    pytesseract = None
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4, landscape
@@ -65,6 +69,32 @@ def get_screenshots():
             return datetime.strptime(m.group(1)+f"{h:02d}{m.group(3)}{m.group(4)}", "%Y-%m-%d%H%M%S")
         return datetime.max
     return sorted(files, key=stamp)
+
+def screen_caption(path):
+    extracted = ""
+    if pytesseract is not None:
+        try:
+            extracted = pytesseract.image_to_string(Image.open(path)).lower()
+        except Exception:
+            pass
+    labels = [
+        (("sign in", "welcome back", "login"), "Login screen"),
+        (("create account", "register your", "sign up"), "Employee sign-up screen"),
+        (("timesheet", "working days", "total duration"), "Timesheet screen"),
+        (("daily report", "submit today's agenda", "reports history"), "Daily reports screen"),
+        (("documents", "employment contract", "company policy"), "HR documents screen"),
+        (("leave requests", "apply for leave", "leave approvals"), "Leave management screen"),
+        (("edit leave request", "save changes"), "Edit leave request screen"),
+        (("cloud employee profiles", "cloud profile", "search employee"), "Cloud profile management screen"),
+        (("profile", "dark mode", "reminders"), "Profile and preferences screen"),
+        (("dashboard", "check in", "check-out", "good morning"), "Employee dashboard / attendance screen"),
+        (("employee performance", "consolidated pdf", "total team"), "Administrator reports screen"),
+        (("tekxai tracker", "employee tracking"), "Application entry / splash screen"),
+    ]
+    for keys, label in labels:
+        if any(k in extracted for k in keys):
+            return label
+    return "Application workflow screen"
 
 def make_diagram(path, architecture=False):
     w,h=1500,820
@@ -243,7 +273,7 @@ def make_pdf(screens, usecase_img, arch_img, logo):
             im=Image.open(sp); im.thumbnail((1000,1300))
             tmp=ROOT/"_tmp_screen.jpg"; im.convert("RGB").save(tmp,quality=82)
             story += [Spacer(1,3),RLImage(str(tmp),width=min(140*mm,im.width*0.15*mm),height=min(190*mm,im.height*0.15*mm),kind="proportional"),
-                      Paragraph(f"Figure {i}. Application screen capture — {sp.name}. This image is part of the repository's submitted visual evidence; verify the exact screen title and flow position before hand-in.",styles["Captionx"]),PageBreak()]
+                      Paragraph(f"Figure {i}. {screen_caption(sp)}. The image shows the captured interface and its visible controls in the submitted application.",styles["Captionx"]),PageBreak()]
         except Exception:
             p(f"Figure {i}: {sp.name} (image could not be embedded).")
     class NumberedCanvas:
@@ -320,8 +350,9 @@ def make_ppt(screens,usecase_img,arch_img,logo):
             col=j%5; row=j//5; x=.55+col*2.55; y=1.45+row*2.65
             try:
                 im=Image.open(sp); im.thumbnail((450,650)); tmp=ROOT/f"_slide_{idx}_{j}.jpg"; im.convert("RGB").save(tmp,quality=80)
-                s.shapes.add_picture(str(tmp),Inches(x),Inches(y),width=Inches(2.15),height=Inches(2.15))
-                text(s,x,y+2.18,2.2,.35,f"Figure {idx*5+j+1}: {sp.name[:28]}",7,GREY)
+                scale=min(2.0/im.width,4.55/im.height); iw=im.width*scale; ih=im.height*scale
+                s.shapes.add_picture(str(tmp),Inches(x+(2.2-iw)/2),Inches(y),width=Inches(iw),height=Inches(ih))
+                text(s,x,y+4.65,2.3,.38,f"Fig {idx*5+j+1}: {screen_caption(sp)}",7,GREY)
             except Exception:
                 text(s,x,y,2.2,.4,sp.name,9,GREY)
     bullets_slide("18. GitHub Repository",["Public repository: "+REPO,"README includes app description, team/SAP details, screenshots, setup and lab mapping.","Source, Firebase rules, documentation and CI build workflow are maintained in the repository.","Current visible Git history is under one GitHub account; each teammate must add their own genuine contribution commits before hand-in."])
