@@ -2,7 +2,7 @@
 
 TekXAI Tracker is a native Android application built with **Java** for employee attendance, timesheets, daily work reports, leave requests, HR documents and employee profiles. The project combines local SQLite storage for day-to-day tracker data with Firebase Authentication and Firebase cloud services for employee accounts, profile data and activity logging.
 
-> **Project status:** The repository contains the Android application source, Firebase rules, Gradle configuration and the screenshot gallery. The project owner has manually tested employee registration and login and confirmed that newly registered users and their profile information appear in Firebase. Other workflows are documented according to the source code and are not presented as independently tested unless explicitly marked below.
+> **Project status:** The repository contains the Android application source, Firebase rules, Gradle configuration and the screenshot gallery. The project owner has reported successful employee registration/login and confirmed that the in-app Admin Portal displays all employee accounts. Source-code implementation is distinguished from runtime behavior that still requires a fresh end-to-end test.
 
 ## Section and team
 
@@ -132,7 +132,7 @@ The Android application ID is `com.tekxai.tracker`. Firebase cloud functionality
 9. Publish `database.rules.json` in Realtime Database Rules.
 10. Sync Gradle, install the app and test cloud operations using the configured Firebase project.
 
-The Google Services Gradle plugin is applied conditionally when `app/google-services.json` exists. The repository intentionally does **not** include this project-specific configuration file.
+The Google Services Gradle plugin is applied conditionally when `app/google-services.json` exists. The repository intentionally does **not** include this project-specific configuration file, and `.gitignore` now excludes it and signing credentials.
 
 ### Firebase database paths
 
@@ -176,9 +176,9 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 
 ## Automated Android build
 
-GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. The workflow uses JDK 21, Android SDK 34 and Gradle 8.13, then uploads the debug APK as the `tekxai-tracker-debug-apk` artifact.
+GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. The workflow uses JDK 21, Android SDK 34 and Gradle 8.13, compiles the debug APK, generates the Gradle wrapper, and packages the full project, README and APK into `CS02310_MAD_7W_TekXAITracker_Project.zip`. It uploads the project ZIP and APK as the `CS02310-MAD-7W-TekXAITracker-Project-Package` artifact.
 
-To retrieve it, open the repository's **Actions** tab, select the latest **Android build** run, confirm it succeeded, and download the artifact. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
+To retrieve it, open the repository's **Actions** tab, select the latest **Android build and submission package** run, confirm it succeeded, and download the artifact. The artifact contains the correctly named project ZIP and a separate debug APK. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
 
 See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining Firebase setup, device verification and hand-in steps.
 
@@ -206,21 +206,21 @@ The checklist distinguishes owner-confirmed testing from workflows that are pres
 
 ## Lab / coursework coverage
 
-The following mapping summarizes the implementation areas represented in the project source. Confirm the exact wording against the instructor's official rubric before submission.
+| Lab | Requirement | Project evidence |
+|---|---|---|
+| 1–2 | Java, OOP, collections, exception handling | Java model classes now include constructors and accessors; SQLite mapping and collection-based list handling. Final exception-handling review is still required. |
+| 3 | Android fundamentals and XML | Native Java Activities/Fragments, XML layouts, findViewById, click listeners, input validation and Toasts. |
+| 4 | ImageView, Glide, Intent, lifecycle, wave UI | Profile ImageView loads an online team image with Glide; local vector assets/icons; Login wave header; fragment refresh in onResume; Intent navigation. |
+| 5 | Animated splash, launcher icon, Sign Up/Sign In, validation and Intent data | Animated SplashActivity, custom vector launcher icon, validated Login/Signup, registration name passed to MainActivity using putExtra/getStringExtra. |
+| 6 | Bottom navigation and fragments | MainActivity uses BottomNavigationView and FragmentManager with Dashboard, Timesheet, Reports, Documents and Profile fragments. |
+| 7 | RecyclerView, Adapter, ViewHolder, CardView, ScrollView | Attendance, report, document, leave and cloud-profile RecyclerViews; MaterialCardView list items; ScrollView/NestedScrollView forms and profile. |
+| 8 | Intent data passing and SharedPreferences | Signup welcome data and selected leave record are passed to destination screens with Intent extras; SessionManager stores session, dark-mode and reminder preferences. |
+| 9 | Firebase Realtime Database | RealtimeActivityLogger records SIGN_UP, LOGIN and LOGOUT under activity_logs/{uid}; successful persistence still needs verification in the target Firebase project. |
+| 10 | Firestore setup, save/read/live listener | CloudProfileRepository writes profile data, reads documents and uses addSnapshotListener for live updates. |
+| 11 | Firebase Authentication | Email/password registration and login, startup current-user check, logout and Firestore profile integration. |
+| 12 | Firestore CRUD, delete confirmation and query/filter | CloudProfilesActivity supports current-user profile create/read/update/delete with confirmation and name filtering; local leave requests also have SQLite CRUD. |
 
-| Lab | Project evidence |
-|---|---|
-| 1–2: Java and OOP | Java model classes, methods, collections and database helper |
-| 3: Android fundamentals | Activities, XML layouts, view lookup, listeners, validation and Toast feedback |
-| 4: Images, intents and lifecycle | Glide image loading, vector assets, activity navigation and lifecycle callbacks |
-| 5: Splash, app icon and authentication screens | SplashActivity, launcher resources, SignupActivity and LoginActivity |
-| 6: Bottom navigation and fragments | MainActivity with Dashboard, Timesheet, Reports, Documents and Profile destinations |
-| 7: RecyclerView and cards | Adapters and lists for attendance, reports, leave and documents |
-| 8: Intents and preferences | Activity navigation and SessionManager preferences |
-| 9: Realtime Database | RealtimeActivityLogger and per-user activity log path |
-| 10: Firestore integration | CloudProfileRepository and snapshot listener for profile updates |
-| 11: Firebase Authentication | Firebase account creation, sign-in, session check and sign-out |
-| 12: Firestore CRUD | CloudProfilesActivity profile create/read/update/delete and name filtering |
+See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the detailed use cases, architecture, data model and coverage discussion. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining hand-in checks.
 
 ## Security and project notes
 
