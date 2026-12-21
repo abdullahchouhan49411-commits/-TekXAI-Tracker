@@ -1,4 +1,4 @@
-name: Android build and submission package
+name: Build CS02310 SLATE submission files
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Compile app and package project ZIP
+    name: Build APK, project ZIP, slides and document
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -40,7 +40,24 @@ jobs:
       - name: Compile debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
 
-      - name: Assemble project submission ZIP
+      - name: Set up Python and screenshot OCR
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install document-generation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install --upgrade pip
+          python -m pip install reportlab python-pptx pillow pytesseract
+
+      - name: Generate project PDF and 20-slide presentation
+        env:
+          INSTRUCTOR_NAME: "[Instructor name to be confirmed]"
+        run: python tools/build_submission.py
+
+      - name: Assemble project ZIP with APK and README
         run: |
           mkdir -p submission/apk
           cp app/build/outputs/apk/debug/app-debug.apk submission/apk/TekXAI-Tracker-debug.apk
@@ -49,14 +66,18 @@ jobs:
             -x ".git/*" ".gradle/*" "*/build/*" "build/*" \
                "local.properties" "app/google-services.json" \
                "*.jks" "*.keystore" "keystore.properties" \
-               "CS02310_MAD_7W_TekXAITracker_Project.zip"
+               "CS02310_MAD_7W_TekXAITracker_Project.zip" \
+               "CS02310_MAD_7W_TekXAITracker_Slides.pptx" \
+               "CS02310_MAD_7W_TekXAITracker_Document.pdf" \
+               "_tmp*" "_slide_*.jpg"
 
-      - name: Upload project ZIP and APK
+      - name: Upload exactly three SLATE files
         uses: actions/upload-artifact@v4
         with:
-          name: CS02310-MAD-7W-TekXAITracker-Project-Package
+          name: CS02310_MAD_7W_TekXAITracker_SLATE_Files
           path: |
             CS02310_MAD_7W_TekXAITracker_Project.zip
-            app/build/outputs/apk/debug/app-debug.apk
+            CS02310_MAD_7W_TekXAITracker_Slides.pptx
+            CS02310_MAD_7W_TekXAITracker_Document.pdf
           if-no-files-found: error
           retention-days: 90
