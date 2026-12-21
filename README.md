@@ -71,6 +71,7 @@ The screenshots below are already stored in the repository under [`Screenshots/`
 | ![Application screenshot 11](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.26%20PM%20(1).jpeg) | ![Application screenshot 12](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.27%20PM.jpeg) |
 | ![Application screenshot 13](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.28%20PM.jpeg) | ![Application screenshot 14](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.32%20PM.jpeg) |
 | ![Application screenshot 15](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.32%20PM%20(1).jpeg) | ![Application screenshot 16](Screenshots/WhatsApp%20Image%202026-12-20%20at%2011.03.36%20PM.jpeg) |
+| ![Application screenshot 17](Screenshots/Screenshot%202026-12-21%20143844.png) | ![Application screenshot 18](Screenshots/Screenshot%202026-12-21%20143937.png) |
 
 ## Technology stack
 
