@@ -91,3 +91,14 @@ jobs:
             CS02310_MAD_7W_TekXAITracker_Document.pdf
           if-no-files-found: error
           retention-days: 90
+
+      - name: Attach all submission files to GitHub Release v1.1
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v1.1 \\
+            CS02310_MAD_7W_TekXAITracker_Project.zip \\
+            CS02310_MAD_7W_TekXAITracker_Slides.pptx \\
+            CS02310_MAD_7W_TekXAITracker_Document.pdf \\
+            --clobber
