@@ -11,7 +11,7 @@
 **Department:** Department of Software Engineering  
 **Faculty:** Faculty of Information Technology  
 **University:** The University of Lahore  
-**Instructor:** [Instructor name to be confirmed]  
+**Instructor:** Sir Abdul Hanan  
 **GitHub repository:** https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker  
 **Platform:** Native Android (Java), minimum Android API 24  
 **Application ID:** `com.tekxai.tracker`
