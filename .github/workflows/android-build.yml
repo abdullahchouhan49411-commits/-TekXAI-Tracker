@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,6 +40,16 @@ jobs:
       - name: Compile debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
 
+      - name: Publish updated APK to GitHub Release v1.1
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.1 >/dev/null 2>&1; then
+            gh release create v1.1 --title "TekXAI Tracker v1.1" --notes "Updated Android APK built from the latest main branch source."
+          fi
+          gh release upload v1.1 app/build/outputs/apk/debug/app-debug.apk --clobber
+
       - name: Set up Python and screenshot OCR
         uses: actions/setup-python@v5
         with:
@@ -54,7 +64,7 @@ jobs:
 
       - name: Generate project PDF and 20-slide presentation
         env:
-          INSTRUCTOR_NAME: "[Instructor name to be confirmed]"
+          INSTRUCTOR_NAME: "Sir Abdul Hanan"
         run: python tools/build_submission.py
 
       - name: Assemble project ZIP with APK and README
