@@ -24,7 +24,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "tek_tracker.db";
-    private static final int DB_VERSION = 3;
+    private static final int DB_VERSION = 4;
     private static DatabaseHelper instance;
 
     public static synchronized DatabaseHelper getInstance(Context ctx) {
@@ -61,6 +61,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) db.execSQL(CREATE_LEAVES);
         if (oldVersion < 3) db.execSQL(CREATE_CEO_REPORTS);
+        if (oldVersion < 4) {
+            // Remove legacy Firebase credentials from local rows while preserving demo logins.
+            db.execSQL("UPDATE users SET password='' WHERE email NOT IN " +
+                    "('saad@tekxai.com','ayesha@tekxai.com','admin@tekxai.com')");
+        }
     }
 
     // ---------------------------------------------------------------- seed data
