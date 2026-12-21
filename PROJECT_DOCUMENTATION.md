@@ -308,7 +308,7 @@ Model classes represent users, attendance, reports, leave requests and HR docume
 
 ## 8. Screenshots of the Project
 
-The repository contains 16 screenshots in the `Screenshots/` folder. They are preserved as uploaded source evidence. The final PDF must embed the actual image files and identify the exact screen represented by each image; do not invent screen labels if the screenshot is unclear.
+The repository contains 18 screenshots in the `Screenshots/` folder. They are preserved as uploaded source evidence. The final PDF must embed the actual image files and identify the exact screen represented by each image; do not invent screen labels if the screenshot is unclear.
 
 | Figure | Repository image |
 |---:|---|
@@ -328,6 +328,8 @@ The repository contains 16 screenshots in the `Screenshots/` folder. They are pr
 | 14 | `Screenshots/WhatsApp Image 2026-12-20 at 11.03.32 PM.jpeg` |
 | 15 | `Screenshots/WhatsApp Image 2026-12-20 at 11.03.32 PM (1).jpeg` |
 | 16 | `Screenshots/WhatsApp Image 2026-12-20 at 11.03.36 PM.jpeg` |
+| 17 | `Screenshots/Screenshot 2026-12-21 143844.png` |
+| 18 | `Screenshots/Screenshot 2026-12-21 143937.png` |
 
 The final PDF should place each screenshot in the sequence followed by the user journey: Splash → Login/Sign Up → Dashboard → Timesheet → Reports → Documents → Profile → Leave Requests → Cloud Profile Management. Add a one- or two-line caption for each image after confirming the visible screen.
 
