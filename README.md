@@ -137,7 +137,7 @@ The Android application ID is `com.tekxai.tracker`. Firebase cloud functionality
 9. Publish `database.rules.json` in Realtime Database Rules.
 10. Sync Gradle, install the app and test cloud operations using the configured Firebase project.
 
-The Google Services Gradle plugin is applied conditionally when `app/google-services.json` exists. The repository intentionally does **not** include this project-specific configuration file, and `.gitignore` now excludes it and signing credentials.
+The Google Services Gradle plugin is applied conditionally when `app/google-services.json` exists. The repository intentionally does **not** include this project-specific configuration file, and `.gitignore` now excludes it and signing credentials. The generated CI APK therefore cannot be used to verify Firebase Authentication, Firestore or Realtime Database until the matching file is provided to the build environment.
 
 ### Firebase database paths
 
@@ -177,7 +177,7 @@ Then open the project folder in Android Studio, add the Firebase configuration i
 6. Run the `app` configuration.
 7. Test registration, login, navigation and the required app workflows.
 
-A successful build confirms compilation only; it does not by itself prove Firebase rules, network operations or every runtime workflow.
+A successful build confirms compilation only; it does not by itself prove Firebase rules, network operations or every runtime workflow. The current CI APK has no `google-services.json`, so Firebase cloud services are not initialized in that artifact.
 
 ## Automated Android build
 
