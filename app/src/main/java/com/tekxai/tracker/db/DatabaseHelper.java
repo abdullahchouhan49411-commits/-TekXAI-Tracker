@@ -413,14 +413,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.insert("leaves", null, v);
     }
 
-    public void addLeave(int userId, String start, String end, String type, String reason) {
-        insertLeave(getWritableDatabase(), userId, start, end, type, reason, Leave.PENDING);
+    public boolean addLeave(int userId, String start, String end, String type, String reason) {
+        try {
+            ContentValues v = new ContentValues();
+            v.put("user_id", userId); v.put("start_date", start); v.put("end_date", end);
+            v.put("type", type); v.put("reason", reason); v.put("status", Leave.PENDING);
+            return getWritableDatabase().insert("leaves", null, v) != -1;
+        } catch (SQLException error) {
+            android.util.Log.e("DatabaseHelper", "Could not create leave request", error);
+            return false;
+        }
     }
 
     public void updateLeaveStatus(int leaveId, String status) {
-        ContentValues v = new ContentValues();
-        v.put("status", status);
-        getWritableDatabase().update("leaves", v, "id=?", new String[]{String.valueOf(leaveId)});
+        try {
+            ContentValues v = new ContentValues();
+            v.put("status", status);
+            getWritableDatabase().update("leaves", v, "id=?", new String[]{String.valueOf(leaveId)});
+        } catch (SQLException error) {
+            android.util.Log.e("DatabaseHelper", "Could not update leave status", error);
+        }
     }
 
     /** Update only the owner's pending leave request. */
@@ -431,22 +443,32 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         v.put("end_date", end);
         v.put("type", type);
         v.put("reason", reason);
-        int rows = getWritableDatabase().update(
-                "leaves", v,
-                "id=? AND user_id=? AND status=?",
-                new String[]{String.valueOf(leaveId), String.valueOf(userId), Leave.PENDING}
-        );
-        return rows > 0;
+        try {
+            int rows = getWritableDatabase().update(
+                    "leaves", v,
+                    "id=? AND user_id=? AND status=?",
+                    new String[]{String.valueOf(leaveId), String.valueOf(userId), Leave.PENDING}
+            );
+            return rows > 0;
+        } catch (SQLException error) {
+            android.util.Log.e("DatabaseHelper", "Could not update leave request", error);
+            return false;
+        }
     }
 
     /** Delete only the owner's pending leave request. */
     public boolean deleteLeave(int leaveId, int userId) {
-        int rows = getWritableDatabase().delete(
-                "leaves",
-                "id=? AND user_id=? AND status=?",
-                new String[]{String.valueOf(leaveId), String.valueOf(userId), Leave.PENDING}
-        );
-        return rows > 0;
+        try {
+            int rows = getWritableDatabase().delete(
+                    "leaves",
+                    "id=? AND user_id=? AND status=?",
+                    new String[]{String.valueOf(leaveId), String.valueOf(userId), Leave.PENDING}
+            );
+            return rows > 0;
+        } catch (SQLException error) {
+            android.util.Log.e("DatabaseHelper", "Could not delete leave request", error);
+            return false;
+        }
     }
 
     public List<Leave> getLeaves(int userId) {
@@ -482,6 +504,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 l.status = c.getString(c.getColumnIndexOrThrow("status"));
                 list.add(l);
             }
+        } catch (SQLException error) {
+            android.util.Log.e("DatabaseHelper", "Could not read leave requests", error);
         }
         return list;
     }
