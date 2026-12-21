@@ -180,13 +180,21 @@ Then open the project folder in Android Studio, add the Firebase configuration i
 
 A successful build confirms compilation only; it does not by itself prove Firebase rules, network operations or every runtime workflow. The current CI APK has no `google-services.json`, so Firebase cloud services are not initialized in that artifact.
 
-## Automated Android build
+## Automated Android build and submission downloads
 
-GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. It uses JDK 21, Android SDK 34 and Gradle 8.13, generates the Gradle wrapper, builds the APK, creates a PDF with the eight required project sections and screenshot gallery, creates a 20-slide presentation, and packages the complete project, README and APK into `CS02310_MAD_7W_TekXAITracker_Project.zip`. The workflow uploads exactly the three SLATE deliverables as the `CS02310_MAD_7W_TekXAITracker_SLATE_Files` artifact.
+<badge>Latest build: successful</badge>
 
-To retrieve it, open the repository's **Actions** tab, select the latest **Build CS02310 SLATE submission files** run, confirm it succeeded, and download the artifact. It contains exactly the project ZIP, slides PPTX and document PDF. The project ZIP itself contains the debug APK and README. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
+The latest GitHub Actions run completed successfully on **21 December 2026** (commit `9267e8274e0721afca44b2e801f65a60f6b89c2d`). It compiled the Android debug APK, generated the project PDF and 20-slide PowerPoint, assembled the complete Android project ZIP with APK and README, and uploaded exactly three deliverables.
 
-See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining Firebase setup, device verification and hand-in steps.
+**[Open the latest successful build and download the submission files](https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker/actions/runs/50785818196)**
+
+On that page, scroll to **Artifacts** and download `CS02310_MAD_7W_TekXAITracker_SLATE_Files`. The archive contains:
+1. `CS02310_MAD_7W_TekXAITracker_Project.zip` — complete Android Studio project, source code, Gradle wrapper, screenshots, diagrams, README and debug APK.
+2. `CS02310_MAD_7W_TekXAITracker_Slides.pptx` — 20-slide presentation.
+3. `CS02310_MAD_7W_TekXAITracker_Document.pdf` — project report with the required sections and application screenshot gallery.
+
+The workflow is build-verified, but the generated APK does **not** include `app/google-services.json`. Firebase Authentication, Firestore and Realtime Database therefore still require the matching Firebase Android configuration and end-to-end device testing. A successful compile is not proof of cloud runtime behavior.
+
 
 ## Testing and verification
 
