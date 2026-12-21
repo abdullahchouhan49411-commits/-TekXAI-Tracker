@@ -71,33 +71,8 @@ def get_screenshots():
     return sorted(files, key=stamp)
 
 def screen_caption(path):
-    """Use screen-specific OCR evidence; never infer a screen from generic navigation words."""
-    extracted = ""
-    if pytesseract is not None:
-        try:
-            extracted = re.sub(r"\\s+", " ", pytesseract.image_to_string(Image.open(path))).lower()
-        except Exception:
-            pass
-    rules = [
-        (("edit leave request", "save leave changes", "update leave request"), "Leave request editing screen"),
-        (("leave requests", "apply for leave", "leave approvals", "request leave"), "Leave management screen"),
-        (("timesheet", "working days", "total duration", "weekly hours"), "Timesheet screen"),
-        (("daily report", "submit today's agenda", "reports history", "work summary"), "Daily reports screen"),
-        (("employment contract", "company policy", "hr documents", "document library"), "HR documents screen"),
-        (("cloud employee profiles", "search employee", "cloud profile management"), "Cloud employee profiles screen"),
-        (("employee performance", "consolidated pdf", "total team", "admin reports"), "Administrator reports screen"),
-        (("check in", "check-in", "check out", "check-out", "attendance history"), "Attendance screen"),
-        (("dark mode", "reminders", "edit profile", "personal preferences"), "Profile and preferences screen"),
-        (("create account", "register your account", "sign up with", "confirm password"), "Employee registration screen"),
-        (("welcome back", "forgot password", "sign in to continue", "email address password"), "Login screen"),
-        (("good morning", "today's attendance", "attendance overview"), "Employee dashboard screen"),
-        (("tekxai tracker", "employee tracking"), "Application entry screen"),
-    ]
-    scores = [(sum(1 for key in keys if key in extracted), label) for keys, label in rules]
-    scores = sorted((item for item in scores if item[0]), reverse=True)
-    if scores and (len(scores) == 1 or scores[0][0] > scores[1][0]):
-        return scores[0][1]
-    return "Application screen capture"
+    """Use a neutral caption; never guess a screen type from OCR."""
+    return "Application screenshot"
 
 def make_diagram(path, architecture=False):
     w,h=1500,820
