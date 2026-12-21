@@ -13,6 +13,7 @@ TekXAI Tracker is a native Android application built with **Java** for employee 
 | Abdullah Khan Chouhan | 70147347 |
 | Muhammad Saad Hashmi | 70146346 |
 | Hamza Abid | 70147536 |
+| Ammar Nawaz | 70146445 |
 
 ## Contents
 
