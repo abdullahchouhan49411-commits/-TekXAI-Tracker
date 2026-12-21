@@ -297,7 +297,7 @@ Model classes represent users, attendance, reports, leave requests and HR docume
 
 | Entity / collection | Fields |
 |---|---|
-| users (SQLite) | id, name, email, password placeholder/demo credential, role, department, shift_name, shift_start, shift_end |
+| users (SQLite) | id, name, email, SHA-256 demo-password hash or blank for Firebase-authenticated users, role, department, shift_name, shift_start, shift_end |
 | attendance (SQLite) | id, user_id, date, check_in, check_out, break_ms, break_start, idle_ms |
 | reports (SQLite) | id, user_id, date, agenda, notes, activities, hours_ms, status |
 | leaves (SQLite) | id, user_id, start_date, end_date, type, reason, status |
