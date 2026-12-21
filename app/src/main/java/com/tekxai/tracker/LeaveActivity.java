@@ -70,6 +70,11 @@ public class LeaveActivity extends AppCompatActivity {
         load();
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        if (rv != null && user != null) load();
+    }
+
     private void load() {
 
         List<Leave> list = user.isAdmin()
