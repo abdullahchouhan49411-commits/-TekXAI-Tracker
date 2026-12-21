@@ -26,6 +26,8 @@ TekXAI Tracker is a native Android application built with **Java** for employee 
 - [Testing and verification](#testing-and-verification)
 - [Lab / coursework coverage](#lab--coursework-coverage)
 - [Security and project notes](#security-and-project-notes)
+- [Final submission checklist](SUBMISSION_CHECKLIST.md)
+- [Automated Android build](#automated-android-build)
 
 ## Features
 
@@ -171,6 +173,14 @@ Then open the project folder in Android Studio, add the Firebase configuration i
 7. Test registration, login, navigation and the required app workflows.
 
 A successful build confirms compilation only; it does not by itself prove Firebase rules, network operations or every runtime workflow.
+
+## Automated Android build
+
+GitHub Actions compiles the debug APK on pushes to `main`, pull requests targeting `main`, and manual workflow runs. The workflow uses JDK 21, Android SDK 34 and Gradle 8.13, then uploads the debug APK as the `tekxai-tracker-debug-apk` artifact.
+
+To retrieve it, open the repository's **Actions** tab, select the latest **Android build** run, confirm it succeeded, and download the artifact. This build is for testing/evaluation; it is not a signed production release. The workflow has been added to the repository, but its first run still needs to complete successfully before the APK can be considered build-verified.
+
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining Firebase setup, device verification and hand-in steps.
 
 ## Testing and verification
 
