@@ -247,10 +247,15 @@ def make_pdf(screens, usecase_img, arch_img, logo):
     p("The following figures reproduce the application screenshots stored in the project repository. Captions use screen-specific visible text where it is decisive; otherwise, the image is labelled neutrally instead of being incorrectly described as an authentication screen.")
     if not screens:
         p("No screenshot files were found in the Screenshots directory.")
+    screenshot_temp_files = []
     for i,sp in enumerate(screens,1):
         try:
             im=Image.open(sp); im.thumbnail((1000,1300))
-            tmp=ROOT/"_tmp_screen.jpg"; im.convert("RGB").save(tmp,quality=82)
+            # ReportLab loads image paths during document build, not when RLImage is created.
+            # Give every screenshot a unique path so later images cannot overwrite earlier ones.
+            tmp=ROOT/f"_tmp_screen_{i:02d}.jpg"
+            im.convert("RGB").save(tmp,quality=82)
+            screenshot_temp_files.append(tmp)
             story += [Spacer(1,3),RLImage(str(tmp),width=min(140*mm,im.width*0.15*mm),height=min(190*mm,im.height*0.15*mm),kind="proportional"),
                       Paragraph(f"Figure {i}. {screen_caption(sp)}. The image shows the captured interface and its visible controls in the submitted application.",styles["Captionx"]),PageBreak()]
         except Exception:
@@ -258,8 +263,9 @@ def make_pdf(screens, usecase_img, arch_img, logo):
     class NumberedCanvas:
         pass
     doc.multiBuild(story)
-    try: (ROOT/"_tmp_screen.jpg").unlink()
-    except: pass
+    for tmp in screenshot_temp_files:
+        try: tmp.unlink()
+        except: pass
     return pdf
 
 def make_ppt(screens,usecase_img,arch_img,logo):
