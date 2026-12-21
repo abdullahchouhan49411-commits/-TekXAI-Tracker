@@ -1,4 +1,4 @@
-name: Android build
+name: Android build and submission package
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Compile debug APK
+    name: Compile app and package project ZIP
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -36,13 +36,29 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Compile debug APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.13
 
-      - name: Upload debug APK
+      - name: Compile debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Assemble project submission ZIP
+        run: |
+          mkdir -p submission/apk
+          cp app/build/outputs/apk/debug/app-debug.apk submission/apk/TekXAI-Tracker-debug.apk
+          cp README.md submission/README.md
+          zip -r CS02310_MAD_7W_TekXAITracker_Project.zip . \
+            -x ".git/*" ".gradle/*" "*/build/*" "build/*" \
+               "local.properties" "app/google-services.json" \
+               "*.jks" "*.keystore" "keystore.properties" \
+               "CS02310_MAD_7W_TekXAITracker_Project.zip"
+
+      - name: Upload project ZIP and APK
         uses: actions/upload-artifact@v4
         with:
-          name: tekxai-tracker-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: CS02310-MAD-7W-TekXAITracker-Project-Package
+          path: |
+            CS02310_MAD_7W_TekXAITracker_Project.zip
+            app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
