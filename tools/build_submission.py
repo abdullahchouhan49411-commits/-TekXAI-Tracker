@@ -71,30 +71,33 @@ def get_screenshots():
     return sorted(files, key=stamp)
 
 def screen_caption(path):
+    """Use screen-specific OCR evidence; never infer a screen from generic navigation words."""
     extracted = ""
     if pytesseract is not None:
         try:
-            extracted = pytesseract.image_to_string(Image.open(path)).lower()
+            extracted = re.sub(r"\\s+", " ", pytesseract.image_to_string(Image.open(path))).lower()
         except Exception:
             pass
-    labels = [
-        (("sign in", "welcome back", "login"), "Login screen"),
-        (("create account", "register your", "sign up"), "Employee sign-up screen"),
-        (("timesheet", "working days", "total duration"), "Timesheet screen"),
-        (("daily report", "submit today's agenda", "reports history"), "Daily reports screen"),
-        (("documents", "employment contract", "company policy"), "HR documents screen"),
-        (("leave requests", "apply for leave", "leave approvals"), "Leave management screen"),
-        (("edit leave request", "save changes"), "Edit leave request screen"),
-        (("cloud employee profiles", "cloud profile", "search employee"), "Cloud profile management screen"),
-        (("profile", "dark mode", "reminders"), "Profile and preferences screen"),
-        (("dashboard", "check in", "check-out", "good morning"), "Employee dashboard / attendance screen"),
-        (("employee performance", "consolidated pdf", "total team"), "Administrator reports screen"),
-        (("tekxai tracker", "employee tracking"), "Application entry / splash screen"),
+    rules = [
+        (("edit leave request", "save leave changes", "update leave request"), "Leave request editing screen"),
+        (("leave requests", "apply for leave", "leave approvals", "request leave"), "Leave management screen"),
+        (("timesheet", "working days", "total duration", "weekly hours"), "Timesheet screen"),
+        (("daily report", "submit today's agenda", "reports history", "work summary"), "Daily reports screen"),
+        (("employment contract", "company policy", "hr documents", "document library"), "HR documents screen"),
+        (("cloud employee profiles", "search employee", "cloud profile management"), "Cloud employee profiles screen"),
+        (("employee performance", "consolidated pdf", "total team", "admin reports"), "Administrator reports screen"),
+        (("check in", "check-in", "check out", "check-out", "attendance history"), "Attendance screen"),
+        (("dark mode", "reminders", "edit profile", "personal preferences"), "Profile and preferences screen"),
+        (("create account", "register your account", "sign up with", "confirm password"), "Employee registration screen"),
+        (("welcome back", "forgot password", "sign in to continue", "email address password"), "Login screen"),
+        (("good morning", "today's attendance", "attendance overview"), "Employee dashboard screen"),
+        (("tekxai tracker", "employee tracking"), "Application entry screen"),
     ]
-    for keys, label in labels:
-        if any(k in extracted for k in keys):
-            return label
-    return "Application workflow screen"
+    scores = [(sum(1 for key in keys if key in extracted), label) for keys, label in rules]
+    scores = sorted((item for item in scores if item[0]), reverse=True)
+    if scores and (len(scores) == 1 or scores[0][0] > scores[1][0]):
+        return scores[0][1]
+    return "Application screen capture"
 
 def make_diagram(path, architecture=False):
     w,h=1500,820
@@ -266,7 +269,7 @@ def make_pdf(screens, usecase_img, arch_img, logo):
     p("Activities manage app entry, authentication, main navigation, leave requests and cloud profiles. MainActivity hosts five fragments using BottomNavigationView. XML layouts and Material components define the UI; RecyclerView adapters and ViewHolders render records. Model classes represent User, Attendance, Report, Leave and HrDocument. DatabaseHelper manages SQLite. SessionManager wraps SharedPreferences. CloudProfileRepository manages Firestore profile CRUD and live listening. RealtimeActivityLogger records account events. Utilities handle time calculations, reminders, notifications and PDF generation.")
     table([["Entity / store","Main fields / purpose"],["users (SQLite)","id, name, email, password placeholder/demo, role, department, shift_name, shift_start, shift_end"],["attendance (SQLite)","id, user_id, date, check_in, check_out, break_ms, break_start, idle_ms"],["reports (SQLite)","id, user_id, date, agenda, notes, activities, hours_ms, status"],["leaves (SQLite)","id, user_id, start_date, end_date, type, reason, status"],["documents (SQLite)","id, title, category, content"],["employee_profiles (Firestore)","uid, name, email, role, department, updatedAt"],["activity_logs (Realtime Database)","event, details, createdAt"],["SharedPreferences","user_id, dark_mode, reminders"]])
     h1("8. Screenshots of the Project")
-    p("The figures below are repository captures from the application screenshot gallery. Captions identify them as sequential app captures; confirm the exact visible screen labels against each image before final submission.")
+    p("The following figures reproduce the application screenshots stored in the project repository. Captions use screen-specific visible text where it is decisive; otherwise, the image is labelled neutrally instead of being incorrectly described as an authentication screen.")
     if not screens:
         p("No screenshot files were found in the Screenshots directory.")
     for i,sp in enumerate(screens,1):
@@ -343,9 +346,9 @@ def make_ppt(screens,usecase_img,arch_img,logo):
     bullets_slide("13. CRUD Operations",["Create: employee submits leave type, date range and reason; app validates and inserts into SQLite.","Read: employee sees their leave requests in a RecyclerView; empty state is shown when no records exist.","Update: selected pending request is passed to LeaveEditActivity with Intent extras and saved after validation.","Delete: employee confirms in an AlertDialog; only their own pending request can be deleted.","Firestore profile CRUD is also implemented for the authenticated user's own profile."])
     # screenshots 14-17
     groups=[screens[0:5],screens[5:10],screens[10:14],screens[14:]]
-    titles=["14. Screenshots — Entry and Authentication","15. Screenshots — Home and Navigation","16. Screenshots — Timesheet and Reports","17. Screenshots — Leave, Documents and Profile"]
+    titles=["14. Application Screenshots — Captures 1–5","15. Application Screenshots — Captures 6–10","16. Application Screenshots — Captures 11–15","17. Application Screenshots — Captures 16–18"]
     for idx,group in enumerate(groups):
-        s=base(titles[idx],"Repository screenshots, ordered by capture timestamp; verify the exact screen labels before presentation.")
+        s=base(titles[idx],"Actual repository screenshots, ordered by capture timestamp; captions use screen-specific OCR evidence.")
         for j,sp in enumerate(group):
             col=j%5; row=j//5; x=.55+col*2.55; y=1.45+row*2.65
             try:
