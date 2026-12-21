@@ -31,7 +31,7 @@ OUT = ROOT
 APP = "TekXAI Tracker"
 REPO = "https://github.com/abdullahchouhan49411-commits/-TekXAI-Tracker"
 SECTION = "7W"
-INSTRUCTOR = os.environ.get("INSTRUCTOR_NAME", "[Instructor name to be confirmed]")
+INSTRUCTOR = os.environ.get("INSTRUCTOR_NAME", "Sir Abdul Hanan")
 TEAM = [
     ("Abdullah Khan Chouhan", "70147347"),
     ("Muhammad Saad Hashmi", "70146346"),
