@@ -26,15 +26,19 @@ public class LeaveAdapter
     private final List<Leave> items;
     private final boolean adminMode;
     private final OnDecision listener;
+    private final OnEmployeeAction employeeAction;
 
-    public LeaveAdapter(
-            List<Leave> items,
-            boolean adminMode,
-            OnDecision listener
-    ) {
+    public interface OnEmployeeAction {
+        void onEdit(Leave leave);
+        void onDelete(Leave leave);
+    }
+
+    public LeaveAdapter(List<Leave> items, boolean adminMode, OnDecision listener,
+                        OnEmployeeAction employeeAction) {
         this.items = items;
         this.adminMode = adminMode;
         this.listener = listener;
+        this.employeeAction = employeeAction;
     }
 
     @NonNull
@@ -93,8 +97,16 @@ public class LeaveAdapter
                 )
         );
 
-        boolean showActions =
-                adminMode && Leave.PENDING.equals(l.status);
+        boolean pending = Leave.PENDING.equals(l.status);
+        boolean showActions = adminMode && pending;
+        boolean showEmployeeActions = !adminMode && pending;
+        h.employeeActions.setVisibility(showEmployeeActions ? View.VISIBLE : View.GONE);
+        h.edit.setOnClickListener(v -> {
+            if (employeeAction != null) employeeAction.onEdit(l);
+        });
+        h.delete.setOnClickListener(v -> {
+            if (employeeAction != null) employeeAction.onDelete(l);
+        });
 
         h.actions.setVisibility(
                 showActions ? View.VISIBLE : View.GONE
@@ -126,6 +138,9 @@ public class LeaveAdapter
         final TextView status;
 
         final View actions;
+        final View employeeActions;
+        final View edit;
+        final View delete;
         final View approve;
         final View reject;
 
@@ -138,6 +153,9 @@ public class LeaveAdapter
             status = v.findViewById(R.id.tvStatus);
 
             actions = v.findViewById(R.id.actions);
+            employeeActions = v.findViewById(R.id.employeeActions);
+            edit = v.findViewById(R.id.btnEdit);
+            delete = v.findViewById(R.id.btnDelete);
             approve = v.findViewById(R.id.btnApprove);
             reject = v.findViewById(R.id.btnReject);
         }
