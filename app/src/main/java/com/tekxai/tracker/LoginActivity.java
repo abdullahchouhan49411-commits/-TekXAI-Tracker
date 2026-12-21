@@ -46,11 +46,13 @@ public class LoginActivity extends AppCompatActivity {
 
         findViewById(R.id.btnDemoEmployee).setOnClickListener(v -> {
             etEmail.setText("saad@tekxai.com");
-            etPassword.setText("123456");
+            etPassword.setText("");
+            Toast.makeText(this, "Enter the demo password shared by your project team.", Toast.LENGTH_SHORT).show();
         });
         findViewById(R.id.btnDemoAdmin).setOnClickListener(v -> {
             etEmail.setText("admin@tekxai.com");
-            etPassword.setText("admin123");
+            etPassword.setText("");
+            Toast.makeText(this, "Enter the demo password shared by your project team.", Toast.LENGTH_SHORT).show();
         });
     }
 
