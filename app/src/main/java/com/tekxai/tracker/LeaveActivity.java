@@ -203,9 +203,10 @@ public class LeaveActivity extends AppCompatActivity {
                     }
 
                     if (existing == null) {
-                        db.addLeave(user.id, from[0], to[0],
+                        boolean added = db.addLeave(user.id, from[0], to[0],
                                 types[spType.getSelectedItemPosition()], reason);
-                        Toast.makeText(this, "Leave request submitted", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, added ? "Leave request submitted" :
+                                "Could not save leave request", Toast.LENGTH_SHORT).show();
                     } else {
                         boolean updated = db.updateLeave(existing.id, user.id, from[0], to[0],
                                 types[spType.getSelectedItemPosition()], reason);
