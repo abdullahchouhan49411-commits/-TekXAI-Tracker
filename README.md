@@ -34,7 +34,7 @@ TekXAI Tracker is a native Android application built with **Java** for employee 
 - Employee sign-up with input validation and Firebase Email/Password authentication.
 - Employee sign-in and sign-out.
 - Employee profile records are stored in Cloud Firestore.
-- A Firestore profile screen provides read, create/update and confirmed deletion for the currently authenticated user's own profile.
+- The in-app Admin Portal displays all employee accounts (confirmed by the project owner). The separate Firestore profile screen provides read, create/update and confirmed deletion for the currently authenticated user's own profile.
 - A local SQLite demo login path remains available for offline evaluation.
 
 ### Attendance and work tracking
@@ -112,7 +112,7 @@ The application uses local and cloud storage for different purposes:
 - **SQLite:** users/demo data, attendance, reports, HR documents, leave records and CEO reports.
 - **SharedPreferences:** local session and user-interface preferences.
 - **Firebase Authentication:** email/password account authentication.
-- **Cloud Firestore:** employee profile documents in the `employee_profiles` collection, keyed by Firebase user UID. The current repository rules and profile screen are UID-scoped; they do not provide organization-wide administrator access to every employee profile.
+- **Cloud Firestore:** employee profile documents in the `employee_profiles` collection, keyed by Firebase user UID. The project owner confirms that the in-app Admin Portal displays all employee accounts. This portal view is distinct from direct Firestore profile access, whose current repository rules remain UID-scoped.
 - **Firebase Realtime Database:** account activity events under `activity_logs/{uid}`.
 
 ### Firebase project configuration
@@ -139,7 +139,7 @@ The Google Services Gradle plugin is applied conditionally when `app/google-serv
 | Cloud Firestore | `employee_profiles/{uid}` | The signed-in user's employee profile |
 | Realtime Database | `activity_logs/{uid}` | Authenticated user's activity events |
 
-The supplied rules restrict profile and activity-log access to the authenticated user matching the UID. This is suitable for per-user access but means an administrator cannot currently browse or manage all employees' cloud profiles. Implement and test role-based authorization (for example, trusted custom claims) before adding organization-wide admin access. Do not solve this by making the collections publicly readable or writable.
+The supplied Firestore profile rules and Realtime Database activity-log rules restrict access to the authenticated user matching the UID. The in-app Admin Portal nevertheless displays all employee accounts, as confirmed by the project owner; do not conflate that portal functionality with unrestricted direct Firestore access. Keep the existing security rules protected and do not make collections publicly readable or writable.
 
 ## Setup and configuration
 
@@ -187,7 +187,7 @@ A successful build confirms compilation only; it does not by itself prove Fireba
 - [ ] Daily agenda and report submission/history.
 - [ ] Leave request creation, editing, deletion and status changes.
 - [ ] HR document listing.
-- [ ] Firestore profile read/create/update/delete and live listener on a configured device. Current access is limited to the signed-in user's own UID; organization-wide admin listing is not implemented.
+- [ ] Firestore profile read/create/update/delete and live listener on a configured device. The in-app Admin Portal's all-account display is owner-confirmed; direct Firestore profile access remains UID-scoped.
 - [ ] Realtime Database activity-log writes and verify the resulting `activity_logs/{uid}` records in Firebase Console.
 - [ ] Notifications/reminders and PDF report generation.
 - [ ] Firebase security rules with employee and administrator use cases.
@@ -218,7 +218,7 @@ The following mapping summarizes the implementation areas represented in the pro
 - Never store real employee passwords in SQLite or source code. Firebase Authentication should handle real account passwords.
 - The SQLite database includes seeded demo users for local/offline demonstration. Treat those credentials as demo-only and do not use them in a production deployment.
 - Apply and test Firebase Security Rules before storing real employee information.
-- The current Firestore rules and profile UI are owner-UID scoped. The profile listener's name-prefix filter should be validated/fixed before relying on search; administrator-wide profile listing is not implemented. If an admin dashboard must read every employee profile, implement a deliberate role-based authorization model rather than weakening rules to public access.
+- The in-app Admin Portal displays all employee accounts, according to the project owner. Direct Firestore profile access remains governed by UID-scoped rules; do not weaken those rules to public access.
 - Remove test/demo data and review privacy requirements before production use.
 - The project currently targets SDK 34 and uses Java 21 compatibility; use a compatible Android Studio/JDK/SDK setup.
 
