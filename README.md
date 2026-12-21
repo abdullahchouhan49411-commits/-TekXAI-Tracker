@@ -232,7 +232,7 @@ See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the detailed use ca
 
 - Never commit `app/google-services.json` if it contains project configuration you do not want public; keep it out of public repositories where appropriate.
 - Never store real employee passwords in SQLite or source code. Firebase Authentication should handle real account passwords.
-- The SQLite database includes seeded demo users for local/offline demonstration. Treat those credentials as demo-only and do not use them in a production deployment.
+- The SQLite database includes seeded demo users for local/offline demonstration. Demo credential values are stored as SHA-256 hashes, and cloud-user passwords are not persisted in SQLite. Treat demo accounts as evaluation-only and do not use them in production.
 - Apply and test Firebase Security Rules before storing real employee information.
 - The in-app Admin Portal displays all employee accounts, according to the project owner. Direct Firestore profile access remains governed by UID-scoped rules; do not weaken those rules to public access.
 - Remove test/demo data and review privacy requirements before production use.
