@@ -20,6 +20,7 @@ TekXAI Tracker is a native Android application built with **Java** for employee 
 - [Screenshots](#screenshots)
 - [Technology stack](#technology-stack)
 - [Application structure](#application-structure)
+- [Editable diagrams](#editable-diagrams)
 - [Data storage and Firebase](#data-storage-and-firebase)
 - [Setup and configuration](#setup-and-configuration)
 - [Build and run](#build-and-run)
@@ -87,6 +88,10 @@ The screenshots below are already stored in the repository under [`Screenshots/`
 | Activity events | Firebase Realtime Database |
 | Image loading | Glide |
 | PDF output | Android PDF utilities |
+
+## Editable diagrams
+
+The repository includes editable draw.io source files for the use-case and architecture diagrams in [`Diagrams/`](Diagrams/). Open the `.drawio` files in [diagrams.net](https://app.diagrams.net/) to inspect or revise them.
 
 ## Application structure
 
