@@ -17,6 +17,9 @@ import com.tekxai.tracker.util.TimeUtils;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.security.MessageDigest;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 /**
  * Local SQLite database for users, attendance (timesheet), daily reports and HR documents.
@@ -24,7 +27,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "tek_tracker.db";
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
     private static DatabaseHelper instance;
 
     public static synchronized DatabaseHelper getInstance(Context ctx) {
@@ -62,20 +65,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         if (oldVersion < 2) db.execSQL(CREATE_LEAVES);
         if (oldVersion < 3) db.execSQL(CREATE_CEO_REPORTS);
         if (oldVersion < 4) {
-            // Remove legacy Firebase credentials from local rows while preserving demo logins.
             db.execSQL("UPDATE users SET password='' WHERE email NOT IN " +
                     "('saad@tekxai.com','ayesha@tekxai.com','admin@tekxai.com')");
+        }
+        if (oldVersion < 5) {
+            // Store only SHA-256 hashes for seeded demo credentials, never plaintext.
+            db.execSQL("UPDATE users SET password='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92' WHERE email IN ('saad@tekxai.com','ayesha@tekxai.com')");
+            db.execSQL("UPDATE users SET password='240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9' WHERE email='admin@tekxai.com'");
+            db.execSQL("UPDATE users SET password='' WHERE email NOT IN ('saad@tekxai.com','ayesha@tekxai.com','admin@tekxai.com')");
         }
     }
 
     // ---------------------------------------------------------------- seed data
 
     private void seed(SQLiteDatabase db) {
-        long saad = insertUser(db, "Saad Hashmi", "saad@tekxai.com", "123456", "EMPLOYEE",
+        long saad = insertUser(db, "Saad Hashmi", "saad@tekxai.com", "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "EMPLOYEE",
                 "Marketing", "Marketing Morning", "04:30", "12:30");
-        long ayesha = insertUser(db, "Ayesha Khan", "ayesha@tekxai.com", "123456", "EMPLOYEE",
+        long ayesha = insertUser(db, "Ayesha Khan", "ayesha@tekxai.com", "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "EMPLOYEE",
                 "Sales", "Sales Evening", "14:00", "22:00");
-        insertUser(db, "Admin Manager", "admin@tekxai.com", "admin123", "ADMIN",
+        insertUser(db, "Admin Manager", "admin@tekxai.com", "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9", "ADMIN",
                 "Management", "General", "09:00", "17:00");
 
         seedHistory(db, saad, 4, 30);
@@ -168,8 +176,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public User login(String email, String password) {
         try (Cursor c = getReadableDatabase().query("users", null, "email=? AND password=?",
-                new String[]{email, password}, null, null, null)) {
+                new String[]{email, hashPassword(password)}, null, null, null)) {
             return c.moveToFirst() ? mapUser(c) : null;
+        }
+    }
+
+    private String hashPassword(String raw) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(
+                    (raw == null ? "" : raw).getBytes(StandardCharsets.UTF_8));
+            StringBuilder out = new StringBuilder();
+            for (byte b : digest) out.append(String.format(Locale.US, "%02x", b & 0xff));
+            return out.toString();
+        } catch (java.security.NoSuchAlgorithmException error) {
+            android.util.Log.e("DatabaseHelper", "SHA-256 is unavailable", error);
+            return "";
         }
     }
 
