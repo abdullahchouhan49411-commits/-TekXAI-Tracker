@@ -72,7 +72,9 @@ public class SignupActivity extends AppCompatActivity {
                         User local = localDb.findUserByEmail(email);
                         if (local != null) new com.tekxai.tracker.util.SessionManager(this).login(local.id);
                         Toast.makeText(this, "Account created successfully", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(this, MainActivity.class));
+                        Intent home = new Intent(this, MainActivity.class);
+                        home.putExtra(MainActivity.EXTRA_WELCOME_NAME, name);
+                        startActivity(home);
                         finishAffinity();
                     });
                 });
