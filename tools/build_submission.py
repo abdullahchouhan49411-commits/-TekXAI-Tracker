@@ -149,10 +149,11 @@ def make_diagram(path, architecture=False):
     im.save(path)
 
 def make_logo(path):
-    im=Image.new("RGB",(500,500),NAVY); d=ImageDraw.Draw(im)
-    d.rounded_rectangle((55,55,445,445),radius=90,outline=(105,190,230),width=16)
-    d.text((250,220),"TX",font=font(150,True),fill=WHITE,anchor="mm")
-    d.text((250,355),"TRACKER",font=font(38,True),fill=(180,220,245),anchor="mm")
+    # Recreate the repository's launcher mark: blue square with white clock ring/hands.
+    im=Image.new("RGB",(500,500),(11,92,213)); d=ImageDraw.Draw(im)
+    d.ellipse((95,95,405,405),outline=WHITE,width=28)
+    d.line((250,170,250,255),fill=WHITE,width=24)
+    d.line((250,255,330,300),fill=WHITE,width=24)
     im.save(path)
 
 def fit_pil(src, maxw, maxh):
