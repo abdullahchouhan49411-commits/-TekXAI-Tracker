@@ -499,7 +499,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put("name", name);
         values.put("email", email);
-        values.put("password", password);
+        // Firebase Authentication owns the real credential; never persist it in SQLite.
+        values.put("password", "");
         values.put("role", "EMPLOYEE");
         values.put("department", department);
         values.put("shift_name", "General");
